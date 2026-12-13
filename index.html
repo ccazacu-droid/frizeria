@@ -2,147 +2,268 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agenda frizeriei</title>
-<meta name="claude:search" content="Agendă de programări pentru o frizerie: frizerul își setează programul pe fiecare zi, vede sloturile libere și ocupate și programează clienți la tuns sau barbă. Are statistici pe zi, căutare de clienți, mesaj de confirmare pe WhatsApp și listă de locuri libere de copiat. Design cu stâlp de frizerie roșu, alb și albastru, ca un calendar de booking sau o agendă de salon.">
+<meta name="claude:search" content="Aplicație de programări pentru frizerie: agendă pe zile cu sloturi libere și ocupate, bază de date cu clienți și istoricul lor, încasări pe zi, săptămână și lună, setări de program și prețuri. Cont cu sincronizare între dispozitive. Design de aplicație mobilă cu bară de navigare jos, stâlp de frizerie roșu, alb și albastru, ca un booking app sau CRM de salon.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#14204a">
+<meta name="theme-color" content="#0f1838">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Frizeria">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--soft:light-dark(#f4f2ef,#1a1b21);--card:light-dark(#ffffff,#1f2027);--ink:light-dark(#16171c,#f1efea);--mute:light-dark(#62646e,#a3a5b0);--line:light-dark(#e3e0db,#2d2f38);--navy:#14204a;--red:#c41e3a;--blue:#2a4bb0;--ok:light-dark(#1d7a46,#5fd394);--freebg:light-dark(#f7faf6,#16201a);--freeln:light-dark(#cfe3cf,#2b4433)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#0b0d13);--card:light-dark(#ffffff,#161a24);--soft:light-dark(#eeece8,#1d2230);--ink:light-dark(#121420,#eef0f5);--mute:light-dark(#6a6d7a,#9aa0b2);--line:light-dark(#e3e0da,#262c3b);
+--navy:#0f1838;--navy2:#1a2758;--red:#d0213f;--red2:#ff4d6a;--blue:#2b59d9;--ok:light-dark(#178a4c,#4fd68c);--okbg:light-dark(#e8f6ee,#12271c);--warn:light-dark(#b25d00,#ffb454);
+--freebg:light-dark(#fbfcfa,#121a16);--freeln:light-dark(#cfe2d3,#24402f);
+--sh:0 1px 2px rgba(15,24,56,.06),0 8px 24px -12px rgba(15,24,56,.18);--sh2:0 2px 4px rgba(15,24,56,.08),0 18px 40px -16px rgba(15,24,56,.35);
+--ease:cubic-bezier(.2,.8,.2,1);--r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){body{padding-bottom:0}}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;transition:transform .15s var(--ease),background-color .2s,box-shadow .2s,opacity .2s}
+button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--navy);color:#fff;padding-top:20px;padding-bottom:0;position:relative;overflow:hidden}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
-h1{font:400 clamp(32px,6vw,50px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;letter-spacing:.5px}
-#shop{background:none;border:0;padding:0;text-align:left;font:inherit;color:#fff;cursor:text}
-.date{font-size:18px;margin:8px 0 14px;color:#c9d2ee}
-.stats{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:18px}
-.stats div{display:flex;flex-direction:column}
-.stats b{font:400 30px/1 "Alfa Slab One",Georgia,serif}
-.stats span{font-size:14px;color:#c9d2ee}
-.stats .money b{color:#ff8a9c}
-.pole{width:clamp(54px,9vw,84px);height:auto;display:block;margin-bottom:-6px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(15,24,56,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);color:#fff;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:#fff;text-align:left;flex:1}
+.brand svg{width:18px;height:34px;flex:none}
+.brand b{font:400 22px/1 "Alfa Slab One",Georgia,serif;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:none;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:14px}
+@media(min-width:900px){.tabs{display:flex}}
+.tabs button{border:0;background:none;color:#c8d0ea;font-weight:600;font-size:15px;padding:8px 14px;border-radius:10px;display:flex;align-items:center;gap:7px}
+.tabs button.on{background:#fff;color:var(--navy)}
+.tabs svg{width:18px;height:18px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;flex:none}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:20px;height:20px}
+.sync{display:flex;align-items:center;gap:7px;border:0;background:none;color:#c8d0ea;font-size:13px;font-weight:600;padding:6px 4px;white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:#7c86a8;flex:none}
+.sync.ok i{background:#4fd68c;box-shadow:0 0 0 4px rgba(79,214,140,.18)}
+.sync.busy i{background:#ffc94d;animation:pulse 1s infinite}
+.sync.off i{background:var(--red2)}
+@keyframes pulse{50%{opacity:.3}}
+@media(max-width:520px){.sync span{display:none}}
+
+/* bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:light-dark(rgba(255,255,255,.88),rgba(18,21,30,.88));backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){.tabbar{display:none}}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:12px;font-weight:600;color:var(--mute);border-radius:14px;min-height:54px}
+.tabbar svg{width:24px;height:24px;transition:transform .25s var(--ease)}
+.tabbar button.on{color:var(--red)}
+.tabbar button.on svg{transform:translateY(-2px) scale(1.08)}
+.tabbar button.on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);margin-top:1px}
+
+/* views */
+.view{display:none}
+.view.on{display:block;animation:vin .45s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.hero{background:radial-gradient(120% 140% at 100% 0%,#24357a 0%,var(--navy) 55%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60% auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(208,33,63,.35),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:22px;padding-bottom:22px}
+.eyebrow{color:#aab6e0;font-size:15px;font-weight:600;margin:0 0 4px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:700 19px/1.25 "Plus Jakarta Sans",sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 14px}
+@media(max-width:480px){.kpi{padding:10px 11px}.kpi b{font-size:21px!important}.kpi span{font-size:12px!important}}
+.kpi b{display:block;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:#aab6e0;font-weight:500}
+.kpi.hl b{color:#ff8fa3}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.pole{width:clamp(46px,8vw,72px);height:auto;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
 .pole .mv{animation:mv 2.4s linear infinite}
 @keyframes mv{to{transform:translateY(48px)}}
-@media(prefers-reduced-motion:reduce){.pole .mv{animation:none}}
-.topbtns{position:absolute;top:14px;right:max(5vw,16px);display:flex;gap:8px}
-.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:600}
-.ghost:disabled{opacity:.4;cursor:default}
-.strip{background:var(--red);padding-top:10px;padding-bottom:10px}
-.strip .wrap{display:flex;gap:8px;align-items:center}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+
+/* day strip */
+.strip{background:var(--red);background:linear-gradient(90deg,#c01b37,#d72a48);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.strip .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;padding:2px}
 .days::-webkit-scrollbar{display:none}
-.day{flex:none;scroll-snap-align:start;width:64px;min-height:72px;border-radius:14px;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15}
-.day small{font-size:13px;opacity:.85}
-.day b{font-size:22px}
-.day i{font-style:normal;font-size:13px;opacity:.9}
-.day.off{opacity:.55}
-.day.on{background:#fff;color:var(--red)}
+.day{flex:none;scroll-snap-align:start;width:62px;min-height:74px;border-radius:16px;border:0;background:rgba(255,255,255,.13);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:background-color .25s,color .25s,transform .2s var(--ease),box-shadow .25s}
+.day small{font-size:12px;font-weight:600;opacity:.85}
+.day b{font-size:21px;font-weight:800}
+.day i{font-style:normal;font-size:12px;opacity:.9;font-weight:500}
+.day.off{opacity:.5}
+.day.on{background:#fff;color:var(--red);box-shadow:0 8px 20px -8px rgba(0,0,0,.45);transform:translateY(-2px)}
 .day.today small{text-decoration:underline;text-underline-offset:3px}
-.arr{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:#fff;font-size:22px;line-height:1}
-main{padding-top:22px;padding-bottom:40px}
-main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
-h2{font:700 21px/1.2 Barlow,sans-serif;margin:0 0 12px}
+.arr{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.16);color:#fff;display:grid;place-items:center}
+.arr svg{width:18px;height:18px}
+
+/* layout */
+.main{padding-top:22px;padding-bottom:36px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.head h2{margin:0}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+
+/* slots */
 .slots{display:flex;flex-direction:column;gap:8px}
-.free{display:flex;align-items:center;gap:14px;min-height:52px;border:1.5px dashed var(--freeln);background:var(--freebg);border-radius:14px;padding:8px 14px;text-align:left;width:100%}
-.free b{font-size:18px;width:54px;flex:none}
-.free span{color:var(--ok);font-weight:600}
-.free:hover{border-style:solid}
-.free.past{opacity:.45}
-.bk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);text-align:left;width:100%;cursor:pointer}
-.bk .t{font-weight:700;font-size:18px;line-height:1.1}
+.anim>*{animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0) * 28ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.99)}}
+.free{display:flex;align-items:center;gap:14px;min-height:50px;border:1.5px dashed var(--freeln);background:var(--freebg);border-radius:14px;padding:8px 14px;text-align:left;width:100%}
+.free b{font-size:17px;width:52px;flex:none;font-weight:700}
+.free span{color:var(--ok);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.free span svg{width:16px;height:16px}
+.free:hover{border-style:solid;background:var(--okbg)}
+.free.past{opacity:.4}
+.bk{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-align:left;width:100%;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s}
+.bk:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--navy2)}
+.bk.gata::before{background:var(--ok)}
+.bk.absent::before{background:var(--red)}
+.bk .t{font-weight:700;font-size:17px;line-height:1.1}
 .bk .t small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
-.bk .n{font-weight:700;font-size:18px;overflow-wrap:anywhere}
-.bk .s{color:var(--mute);font-size:15px}
-.bk .p{font-weight:700;font-size:18px;text-align:right}
-.bk .acts{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;flex:none}
+.bk .n{font-weight:700;font-size:16px;overflow-wrap:anywhere;line-height:1.25}
+.bk .s{color:var(--mute);font-size:14px;line-height:1.3}
+.bk .p{font-weight:800;font-size:17px;text-align:right}
+.bk .acts{grid-column:3/5;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
 .chip.sel.gata{background:var(--ok);color:#fff;border-color:var(--ok)}
 .chip.sel.absent{background:var(--red);color:#fff;border-color:var(--red)}
-.bk.tall{border-left:6px solid var(--navy)}
-:root[data-theme=dark] .bk.tall{border-left-color:#5b7be0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bk.tall{border-left-color:#5b7be0}}
-.bk.pause{background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--card) 10px 20px)}
-.bk.gata{border-left:6px solid var(--ok)}
-.bk.absent{opacity:.6}
-.bk.absent .n{text-decoration:line-through}
-.tag{font-size:13px;color:var(--mute)}
-.closed{border-radius:16px;background:var(--soft);padding:28px 20px;text-align:center}
-.closed p{margin:0 0 12px;font-size:18px}
-aside{display:flex;flex-direction:column;gap:18px}
-.panel{background:var(--soft);border-radius:16px;padding:16px}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
-input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 10px;width:100%}
-textarea{min-height:76px;resize:vertical}
-.btn{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;background:var(--navy);color:#fff}
-.btn.red{background:var(--red)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bk.absent .n{text-decoration:line-through;opacity:.6}
+.bk.pause{background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--card) 10px 20px);grid-template-columns:auto minmax(0,1fr)}
+.bk.pause::before{background:var(--mute)}
+.tag{font-size:12px;color:var(--mute);font-weight:500}
+.empty{border-radius:var(--r);background:var(--card);border:1px dashed var(--line);padding:34px 20px;text-align:center}
+.empty p{margin:0 0 14px;font-size:17px;font-weight:600}
+
+/* forms */
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{font-size:16px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:9px 12px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(43,89,217,.15)}
+textarea{min-height:80px;resize:vertical}
+.btn{min-height:46px;border-radius:12px;border:0;padding:0 18px;font-weight:700;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px}
+:root[data-theme=dark] .btn:not(.red):not(.line){background:#2b3a78}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.red):not(.line){background:#2b3a78}}
+.btn.red{background:var(--red);box-shadow:0 8px 18px -10px var(--red)}
 .btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.share{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
-.res{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.res button{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:6px 12px}
-.res small{color:var(--mute)}
-.note{font-size:14px;color:var(--mute);margin:10px 0 0}
-.sheet{position:fixed;inset:0;background:rgba(10,12,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
-.sheet.open{display:flex}
-.sheet form{background:var(--bg);width:min(560px,100%);max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(16px,4vw) 24px}
-@media(min-width:700px){.sheet{align-items:center}.sheet form{border-radius:20px}}
-.sheet h3{font:400 26px/1.1 "Alfa Slab One",Georgia,serif;margin:0 0 14px}
+.btn.danger{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.btn svg{width:18px;height:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.share{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin:0}
+
+/* clients */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input{flex:1 1 240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.clist{display:flex;flex-direction:column;gap:8px}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);transition:transform .2s var(--ease),box-shadow .2s}
+.crow:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.crow .n{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.crow .m{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px}
+.crow .v{text-align:right;font-weight:800}
+.crow .v small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.badge.warn{background:light-dark(#fff1de,#2d2111);color:var(--warn)}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.red{background:light-dark(#fde8ec,#2e131a);color:var(--red)}
+.ckpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.ckpis div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.ckpis b{display:block;font-size:20px;font-weight:800}
+.ckpis span{font-size:12px;color:var(--mute);font-weight:600}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+
+/* money */
+.big{font-size:clamp(44px,10vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{font-size:.4em;font-weight:700;color:#aab6e0;margin-left:6px}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.daynav .ib{width:38px;height:38px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:190px;padding-top:24px}
+.bar7{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;border:0;background:none;padding:0}
+.bar7 .col{width:100%;max-width:46px;border-radius:10px 10px 6px 6px;background:var(--soft);position:relative;transform-origin:bottom;display:flex;align-items:flex-end;overflow:hidden;min-height:4px}
+.anim .bar7 .col,.bars.anim .col{animation:grow .7s var(--ease) both;animation-delay:calc(var(--i,0) * 50ms)}
+@keyframes grow{from{transform:scaleY(0)}}
+.bar7 .col i{display:block;width:100%;background:linear-gradient(180deg,#ff5a76,var(--red));border-radius:8px 8px 6px 6px}
+.bar7 .v{font-size:12px;font-weight:700}
+.bar7 .d{font-size:12px;color:var(--mute);font-weight:600}
+.bar7.sel .d{color:var(--red)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.hrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hrow .tr{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.hrow .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5f86ff);border-radius:999px;transform-origin:left;animation:growx .8s var(--ease) both}
+@keyframes growx{from{transform:scaleX(0)}}
+.fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.fig b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.fig span{font-size:13px;color:var(--mute);font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+
+/* settings */
+.svrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px 46px;gap:8px;align-items:end;margin-bottom:8px}
+.svrow button{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center}
+.svrow svg{width:18px;height:18px}
+.wkrow{display:grid;grid-template-columns:7.5em 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:600;flex-direction:row}
+.sw input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.danger-zone{border-color:light-dark(#f3c6cf,#4a1d27)}
+
+/* sheets and modal */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,12,28,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .3s}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .25s}
+.sheet>.panel{background:var(--bg);width:min(580px,100%);max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:10px max(16px,4vw) calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .38s var(--ease);box-shadow:0 -20px 60px -20px rgba(0,0,0,.4)}
+.sheet.open>.panel{transform:none}
+@media(min-width:700px){.sheet{align-items:center}.sheet>.panel{border-radius:24px;transform:translateY(24px) scale(.97);opacity:0;transition:transform .32s var(--ease),opacity .25s}.sheet.open>.panel{opacity:1}}
+.grab{width:42px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font:800 24px/1.15 "Plus Jakarta Sans",sans-serif;margin:0 0 14px;letter-spacing:-.02em}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid2 .full{grid-column:1/-1}
-.err{color:var(--red);font-weight:600;min-height:1.5em;margin:8px 0 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
-.toast.on{opacity:1}
-.wa{display:inline-flex;align-items:center;text-decoration:none}
-.sync{align-self:center;font-size:13px;color:#c9d2ee;background:none;border:0;padding:0 4px;min-height:40px}
-.login{position:fixed;inset:0;z-index:20;background:var(--navy);color:#fff;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow:auto}
-.login.open{display:flex}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:8px 0 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 10px 10px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease);z-index:60;display:flex;align-items:center;gap:12px;box-shadow:var(--sh2);max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:rgba(127,127,127,.25);color:inherit;border-radius:999px;padding:6px 12px;font-weight:700}
+.toast:not(.act){padding-right:18px}.toast:not(.act) button{display:none}
+@media(min-width:900px){.toast{bottom:28px}}
+
+/* login */
+.login{position:fixed;inset:0;z-index:70;background:radial-gradient(120% 90% at 100% 0%,#24357a,var(--navy) 60%);color:#fff;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow:auto}
+.login.open{display:flex;animation:vin .4s var(--ease)}
 .login form{width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
-.login h3{font:400 clamp(30px,8vw,42px)/1.05 "Alfa Slab One",Georgia,serif;margin:0}
-.login p{margin:0;color:#c9d2ee}
-.login label{color:#c9d2ee}
-.login input{background:#fff;color:#16171c;border:0}
+.login .logo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.login .logo svg{width:26px;height:50px}
+.login h3{font:400 clamp(30px,8vw,40px)/1.05 "Alfa Slab One",Georgia,serif;margin:0}
+.login p{margin:0;color:#c3cbe6}
+.login label{color:#c3cbe6}
+.login input{background:#fff;color:#121420;border:0}
 .login .btn{background:var(--red);font-size:17px}
 .login .alt{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;font-weight:600}
 .login .err{color:#ff9aab}
-.login svg{width:56px;height:auto}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="topbtns"><button class="sync" id="sync" type="button"></button><button class="ghost" id="undo" disabled>Anulează</button><button class="ghost" id="logout" hidden>Ieși</button></div>
-  <div class="wrap">
-    <div>
-      <h1><button id="shop" title="Apasă ca să schimbi numele">Frizeria</button></h1>
-      <p class="date" id="dlabel"></p>
-      <div class="stats" id="stats"></div>
-    </div>
-    <svg class="pole" viewBox="0 0 60 200" aria-hidden="true">
-      <defs>
-        <pattern id="st" width="60" height="48" patternUnits="userSpaceOnUse" patternTransform="skewY(-28)">
-          <rect width="60" height="48" fill="#fff"/><rect width="60" height="15" fill="#c41e3a"/><rect y="24" width="60" height="9" fill="#2a4bb0"/>
-        </pattern>
-        <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".32" stop-color="#fff" stop-opacity=".4"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
-        <linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8d93a3"/><stop offset=".4" stop-color="#f2f4f8"/><stop offset="1" stop-color="#7d8394"/></linearGradient>
-        <clipPath id="cp"><rect x="15" y="32" width="30" height="136"/></clipPath>
-      </defs>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="st" width="60" height="48" patternUnits="userSpaceOnUse" patternTransform="skewY(-28)"><rect width="60" height="48" fill="#fff"/><rect width="60" height="15" fill="#d0213f"/><rect y="24" width="60" height="9" fill="#2b59d9"/></pattern>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".32" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8d93a3"/><stop offset=".4" stop-color="#f2f4f8"/><stop offset="1" stop-color="#7d8394"/></linearGradient>
+    <clipPath id="cp"><rect x="15" y="32" width="30" height="136"/></clipPath>
+    <symbol id="pole" viewBox="0 0 60 200">
       <circle cx="30" cy="10" r="6" fill="url(#mt)"/>
       <path d="M12 30 Q12 14 30 14 Q48 14 48 30Z" fill="url(#mt)"/>
       <g clip-path="url(#cp)"><rect class="mv" x="15" y="-48" width="30" height="270" fill="url(#st)"/><rect x="15" y="32" width="30" height="136" fill="url(#gl)"/></g>
@@ -150,57 +271,194 @@ textarea{min-height:76px;resize:vertical}
       <rect x="9" y="166" width="42" height="7" rx="2" fill="url(#mt)"/>
       <path d="M12 173 Q12 190 30 190 Q48 190 48 173Z" fill="url(#mt)"/>
       <rect x="27" y="190" width="6" height="10" fill="#8d93a3"/>
-    </svg>
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" id="brand" title="Agenda"><svg><use href="#pole"/></svg><b id="shopname">Frizeria</b></button>
+    <nav class="tabs" id="tabs" aria-label="Secțiuni">
+      <button data-r="agenda"><svg><use href="#i-cal"/></svg>Agendă</button>
+      <button data-r="clienti"><svg><use href="#i-users"/></svg>Clienți</button>
+      <button data-r="incasari"><svg><use href="#i-chart"/></svg>Încasări</button>
+      <button data-r="setari"><svg><use href="#i-set"/></svg>Setări</button>
+    </nav>
+    <button class="sync" id="sync" type="button"><i></i><span id="synct"></span></button>
+    <button class="ib" id="undo" disabled aria-label="Anulează ultima acțiune" title="Anulează"><svg><use href="#i-undo"/></svg></button>
   </div>
 </header>
 
-<nav class="strip band" aria-label="Alege ziua">
-  <div class="wrap">
-    <button class="arr" id="prev" aria-label="Zilele anterioare">‹</button>
-    <div class="days" id="days"></div>
-    <button class="arr" id="next" aria-label="Zilele următoare">›</button>
+<!-- AGENDA -->
+<section class="view" id="v-agenda">
+  <div class="hero">
+    <div class="wrap herogrid">
+      <div>
+        <p class="eyebrow" id="dlabel"></p>
+        <h1 id="slh">Programările zilei</h1>
+        <div class="kpis" id="stats"></div>
+      </div>
+      <svg class="pole" viewBox="0 0 60 200" aria-hidden="true"><use href="#pole"/></svg>
+    </div>
   </div>
+  <nav class="strip" aria-label="Alege ziua">
+    <div class="wrap">
+      <button class="arr" id="prev" aria-label="Zilele anterioare"><svg><use href="#i-l"/></svg></button>
+      <div class="days" id="days"></div>
+      <button class="arr" id="next" aria-label="Zilele următoare"><svg><use href="#i-r"/></svg></button>
+    </div>
+  </nav>
+  <div class="wrap main">
+    <div class="cols">
+      <div>
+        <div class="slots" id="slots"></div>
+        <p class="small muted" id="samplenote"></p>
+      </div>
+      <aside class="stack">
+        <div class="card">
+          <h2>Programul zilei</h2>
+          <div class="row3">
+            <label>De la<input type="time" id="hs" step="900"></label>
+            <label>Până la<input type="time" id="he" step="900"></label>
+            <label>Slot<select id="step"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+          </div>
+          <div class="btns"><button class="btn line" id="closeday">Închis în ziua asta</button></div>
+        </div>
+        <div class="card">
+          <h2>Locuri libere de trimis</h2>
+          <p class="share" id="sharetxt"></p>
+          <div class="btns"><button class="btn red" id="copyfree">Copiază pentru story / WhatsApp</button></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTI -->
+<section class="view" id="v-clienti">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Baza de clienți</p>
+      <h1 id="ch">Clienți</h1>
+      <div class="kpis" id="cstats"></div>
+    </div>
+  </div>
+  <div class="wrap main">
+    <div class="toolbar">
+      <input id="cq" type="search" placeholder="Caută după nume sau telefon" autocomplete="off" aria-label="Caută client">
+      <div class="chips" id="cfilter">
+        <button class="chip on" data-f="recent">Recenți</button>
+        <button class="chip" data-f="fideli">Cei mai fideli</button>
+        <button class="chip" data-f="inactivi">Nu au mai venit</button>
+        <button class="chip" data-f="az">A–Z</button>
+      </div>
+    </div>
+    <div class="clist" id="clist"></div>
+  </div>
+</section>
+
+<!-- INCASARI -->
+<section class="view" id="v-incasari">
+  <div class="hero">
+    <div class="wrap">
+      <div class="daynav">
+        <button class="ib" id="mprev" aria-label="Ziua anterioară"><svg><use href="#i-l"/></svg></button>
+        <p class="eyebrow" id="mlabel" style="margin:0;flex:1;text-align:center"></p>
+        <button class="ib" id="mnext" aria-label="Ziua următoare"><svg><use href="#i-r"/></svg></button>
+      </div>
+      <p class="eyebrow">Încasat</p>
+      <div class="big num" id="mbig">0<small>lei</small></div>
+      <div class="kpis" id="mstats"></div>
+    </div>
+  </div>
+  <div class="wrap main stack">
+    <div class="card" id="closebox"></div>
+    <div class="g2">
+      <div class="card">
+        <div class="head"><h2>Ultimele 7 zile</h2><span class="small muted" id="w7"></span></div>
+        <div class="bars" id="bars"></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>Încasat</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Programat</span></div>
+      </div>
+      <div class="card">
+        <div class="head"><h2 id="mmh">Luna asta</h2></div>
+        <div class="fig" id="mfig"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Pe servicii, luna asta</h2>
+      <div id="msv"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SETARI -->
+<section class="view" id="v-setari">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Configurare</p>
+      <h1>Setări</h1>
+    </div>
+  </div>
+  <div class="wrap main">
+    <div class="g2">
+      <div class="stack">
+        <div class="card">
+          <h2>Frizeria</h2>
+          <label>Numele afișat<input id="s-shop" maxlength="40"></label>
+          <label style="margin-top:10px">Durata unui slot<select id="s-step"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+        </div>
+        <div class="card">
+          <h2>Servicii și prețuri</h2>
+          <div id="s-svc"></div>
+          <div class="btns"><button class="btn line" id="s-addsvc"><svg><use href="#i-plus"/></svg>Adaugă serviciu</button></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h2>Program săptămânal</h2>
+          <div id="s-week"></div>
+          <p class="small muted" style="margin:6px 0 0">Zilele modificate separat în Agendă rămân cum le-ai setat acolo.</p>
+        </div>
+        <div class="card">
+          <h2>Cont</h2>
+          <p class="small muted" id="s-acc" style="margin:0 0 4px"></p>
+          <div class="btns" style="margin-top:8px"><button class="btn line" id="s-login">Intră în cont</button><button class="btn line" id="s-logout" hidden>Ieși din cont</button></div>
+        </div>
+        <div class="card danger-zone">
+          <h2>Date</h2>
+          <p class="small muted" style="margin:0">Ștergerea exemplelor scoate doar programările de probă. Resetarea șterge tot: programări, clienți, note, program și prețuri.</p>
+          <div class="btns"><button class="btn line" id="s-clearex">Șterge exemplele</button><button class="btn danger" id="s-reset">Resetează aplicația</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar" id="tabbar" aria-label="Secțiuni">
+  <button data-r="agenda"><svg><use href="#i-cal"/></svg>Agendă</button>
+  <button data-r="clienti"><svg><use href="#i-users"/></svg>Clienți</button>
+  <button data-r="incasari"><svg><use href="#i-chart"/></svg>Încasări</button>
+  <button data-r="setari"><svg><use href="#i-set"/></svg>Setări</button>
 </nav>
 
-<main class="band">
-  <div class="wrap">
-    <section>
-      <h2 id="slh">Programările zilei</h2>
-      <div class="slots" id="slots"></div>
-      <p class="note" id="samplenote"></p>
-    </section>
-    <aside>
-      <div class="panel">
-        <h2>Programul zilei</h2>
-        <div class="row">
-          <label>De la<input type="time" id="hs" step="900"></label>
-          <label>Până la<input type="time" id="he" step="900"></label>
-          <label>Slot<select id="step"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
-        </div>
-        <div class="btns">
-          <button class="btn line" id="closeday">Închis în ziua asta</button>
-          <button class="btn line" id="applywd">Aplică la toate zilele de </button>
-        </div>
-      </div>
-      <div class="panel">
-        <h2>Locuri libere de trimis</h2>
-        <p class="share" id="sharetxt"></p>
-        <div class="btns"><button class="btn red" id="copyfree">Copiază pentru story / WhatsApp</button></div>
-      </div>
-      <div class="panel">
-        <h2>Caută client</h2>
-        <label>Nume sau telefon<input id="q" type="search" autocomplete="off" placeholder="ex. Andrei"></label>
-        <ul class="res" id="res"></ul>
-      </div>
-    </aside>
-  </div>
-</main>
-
+<!-- booking sheet -->
 <div class="sheet" id="sheet">
-  <form id="f" autocomplete="off">
+  <form class="panel" id="f" autocomplete="off">
+    <div class="grab"></div>
     <h3 id="fh">Programare nouă</h3>
     <div class="grid2">
-      <label class="full">Nume client<input id="f-name" required></label>
+      <label class="full">Nume client<input id="f-name" list="cl-list" required></label>
+      <datalist id="cl-list"></datalist>
       <label class="full">Telefon<input id="f-phone" type="tel" inputmode="tel"></label>
       <label class="full">Serviciu<select id="f-svc"></select></label>
       <label>Ora<select id="f-time"></select></label>
@@ -211,19 +469,35 @@ textarea{min-height:76px;resize:vertical}
     </div>
     <p class="err" id="ferr"></p>
     <div class="btns">
-      <button class="btn" type="submit">Salvează</button>
-      <button class="btn line" type="button" id="fcancel">Închide</button>
+      <button class="btn red" type="submit">Salvează</button>
+      <button class="btn line" type="button" data-close>Închide</button>
       <button class="btn line" type="button" id="fcopy">Copiază confirmarea</button>
-      <a class="btn line wa" id="fwa" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="btn red" type="button" id="fdel">Șterge</button>
+      <a class="btn line" id="fwa" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn danger" type="button" id="fdel">Șterge</button>
     </div>
   </form>
 </div>
-<div class="toast" id="toast" role="status"></div>
+
+<!-- client sheet -->
+<div class="sheet" id="csheet">
+  <div class="panel" id="cbody"></div>
+</div>
+
+<!-- confirm modal -->
+<div class="sheet" id="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="grab"></div>
+    <h3 id="mt">Ești sigur?</h3>
+    <p id="mtx" class="muted" style="margin:0"></p>
+    <div class="btns"><button class="btn danger" id="mok">Da</button><button class="btn line" data-close>Renunță</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastt"></span><button id="toastb">Anulează</button></div>
 
 <div class="login" id="login">
   <form id="lf" autocomplete="on">
-    <h3>Agenda frizeriei</h3>
+    <div class="logo"><svg><use href="#pole"/></svg><h3>Agenda frizeriei</h3></div>
     <p id="lmsg">Intră în cont ca să-ți vezi programările pe orice telefon sau laptop.</p>
     <label>Email<input id="l-email" type="email" autocomplete="email" required></label>
     <label>Parolă<input id="l-pass" type="password" autocomplete="current-password" minlength="6" required></label>
@@ -237,88 +511,126 @@ textarea{min-height:76px;resize:vertical}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s);
-const K='agenda-frizerie-v1';
-const SV=[{n:'Tuns',d:30,p:50},{n:'Barbă',d:30,p:30},{n:'Tuns + barbă',d:60,p:70},{n:'Tuns copil',d:30,p:40},{n:'Pauză',d:30,p:0}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const K='agenda-frizerie-v1', LM='agenda-frizerie-local';
+const DEF_SV=[{n:'Tuns',d:30,p:50},{n:'Barbă',d:30,p:30},{n:'Tuns + barbă',d:60,p:70},{n:'Tuns copil',d:30,p:40}];
+const PAUZA={n:'Pauză',d:30,p:0};
+const DEF_WEEK={0:null,1:['09:00','19:00'],2:['09:00','19:00'],3:['09:00','19:00'],4:['09:00','19:00'],5:['09:00','19:00'],6:['09:00','15:00']};
 const ZI=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
 const ZS=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'];
 const LU=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+const AVC=['#2b59d9','#d0213f','#0f8a6a','#7a4fd6','#d9822b','#1f7fa8','#b0367a','#4b5d8f'];
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const diffDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 const toT=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=k=>{const d=parse(k);return ZI[d.getDay()]+', '+d.getDate()+' '+LU[d.getMonth()]};
+const short=k=>{const d=parse(k);return d.getDate()+' '+LU[d.getMonth()].slice(0,3)};
 const today=key(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const uid=()=>Math.random().toString(36).slice(2,9);
+const lei=n=>(Math.round(n)||0).toLocaleString('ro-RO')+' lei';
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const av=n=>`<span class="av" style="background:${AVC[hash(n)%AVC.length]}">${esc(initials(n))}</span>`;
+const ago=d=>d<=0?'azi':d===1?'ieri':d<14?`acum ${d} zile`:d<60?`acum ${Math.round(d/7)} săpt.`:`acum ${Math.round(d/30)} luni`;
 
+function blank(name){return{shop:name||'Frizeria',step:30,week:JSON.parse(JSON.stringify(DEF_WEEK)),days:{},bk:[],svc:DEF_SV.map(s=>({...s})),notes:{}}}
 function seed(){
-  const week={0:null,1:['09:00','19:00'],2:['09:00','19:00'],3:['09:00','19:00'],4:['09:00','19:00'],5:['09:00','19:00'],6:['09:00','15:00']};
-  let d1=today;while(!week[parse(d1).getDay()])d1=add(d1,1);
-  let d2=add(d1,1);while(!week[parse(d2).getDay()])d2=add(d2,1);
-  const b=(date,t,n,ph,si,note)=>({id:uid(),date,t,d:SV[si].d,name:n,phone:ph,svc:SV[si].n,price:SV[si].p,note:note||'',st:'',ex:true});
-  return {shop:'Frizeria',step:30,week,days:{},bk:[
-    b(d1,'09:30','Andrei Popescu','0722 555 104',2,'fade 0.5, barba scurtă'),
-    b(d1,'11:00','Mihai Ionescu','0744 555 271',0),
-    b(d1,'13:00','Pauză masă','',4),
-    b(d1,'15:30','Vlad Dumitru','0755 555 019',1),
-    b(d1,'17:00','Radu Stan','0733 555 642',0,'vine cu fiul'),
-    b(d1,'17:30','Luca Stan','',3),
-    b(d2,'10:00','Cosmin Marin','0766 555 388',2)
-  ]};
+  const s=blank();
+  const P=[['Andrei Popescu','0722 555 104'],['Mihai Ionescu','0744 555 271'],['Vlad Dumitru','0755 555 019'],['Radu Stan','0733 555 642'],['Cosmin Marin','0766 555 388'],['Alex Georgescu','0721 555 930'],['Bogdan Rusu','0740 555 117'],['Ionuț Matei','0751 555 486'],['Sergiu Pavel','0768 555 203']];
+  const T=['09:30','11:00','13:30','15:00','17:00'];
+  const open=k=>!!s.week[parse(k).getDay()];
+  const b=(date,t,p,si,st,note)=>{const v=s.svc[si];s.bk.push({id:uid(),date,t,d:v.d,name:p[0],phone:p[1],svc:v.n,price:v.p,note:note||'',st,ex:true})};
+  for(let d=-60;d<0;d++){const k=add(today,d);if(!open(k))continue;const n=2+((d+60)%3);
+    for(let j=0;j<n;j++){const p=P[Math.abs(d*7+j*3)%P.length];if(Math.abs(d)<42&&p[0]==='Bogdan Rusu')continue;b(k,T[j],p,Math.abs(j+d)%4,Math.abs(d+j)%11===0?'absent':'gata')}}
+  let d1=today;while(!open(d1))d1=add(d1,1);
+  let d2=add(d1,1);while(!open(d2))d2=add(d2,1);
+  b(d1,'09:30',P[0],2,'','fade 0.5, barba scurtă');b(d1,'11:00',P[1],0,'');
+  s.bk.push({id:uid(),date:d1,t:'13:00',d:30,name:'Pauză masă',phone:'',svc:'Pauză',price:0,note:'',st:'',ex:true});
+  b(d1,'15:30',P[2],1,'');b(d1,'17:00',P[3],0,'','vine cu fiul');b(d2,'10:00',P[4],2,'');
+  return s;
 }
 let S=null;
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.bk)S=seed();
+function ensure(){if(!S.svc||!S.svc.length)S.svc=DEF_SV.map(s=>({...s}));if(!S.notes)S.notes={};if(!S.week)S.week=JSON.parse(JSON.stringify(DEF_WEEK));if(!S.days)S.days={};if(!S.step)S.step=30}
+ensure();
+const SVC=()=>S.svc.concat([PAUZA]);
+const isPause=b=>b.svc==='Pauză';
+
+// sync
 const SB_URL='https://atxwudvcjrlfgjigppcj.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF0eHd1ZHZjanJsZmdqaWdwcGNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzM4NTMsImV4cCI6MjExMjc0OTg1M30.spsb5seAg7CtskEnbDBSsmpSjdig3rKsifqve9uSr6U';
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,remoteAt=null,pushT=null,pulling=false;
-const syncMsg=t=>{$('#sync').textContent=t};
+const syncMsg=(t,c)=>{$('#synct').textContent=t;$('#sync').className='sync '+(c||'')};
 async function push(){
   if(!sb||!user)return;
-  syncMsg('Se salvează…');
+  syncMsg('Se salvează','busy');
   const at=new Date().toISOString();
   const {error}=await sb.from('agenda').upsert({user_id:user.id,data:S,updated_at:at});
-  if(error){syncMsg('Nesalvat online');return}
-  remoteAt=at;syncMsg('Salvat online');
+  if(error){syncMsg('Nesalvat','off');return}
+  remoteAt=at;syncMsg('Salvat','ok');
 }
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(user&&!pulling){clearTimeout(pushT);pushT=setTimeout(push,700)}};
+const anyOpen=()=>$$('.sheet.open').length>0;
 async function pull(){
-  if(!sb||!user||$('#sheet').classList.contains('open'))return;
+  if(!sb||!user||anyOpen())return;
   const {data,error}=await sb.from('agenda').select('data,updated_at').eq('user_id',user.id).maybeSingle();
-  if(error){syncMsg('Offline');return}
-  if(data&&data.updated_at!==remoteAt){S=data.data;remoteAt=data.updated_at;pulling=true;render();pulling=false}
-  syncMsg('Salvat online');
+  if(error){syncMsg('Offline','off');return}
+  if(data&&data.updated_at!==remoteAt){S=data.data;ensure();remoteAt=data.updated_at;pulling=true;render(true);pulling=false}
+  syncMsg('Salvat','ok');
 }
+
 const undo=[];
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();$('#undo').disabled=false};
+function doUndo(){const p=undo.pop();if(p){S=JSON.parse(p);ensure();render(true);toast('Anulat')}$('#undo').disabled=!undo.length}
 
 const hours=k=>{if(k in S.days)return S.days[k];const w=S.week[parse(k).getDay()];return w?{s:w[0],e:w[1]}:null};
 let cur=today;
 while(!hours(cur)&&cur<add(today,7))cur=add(cur,1);
 if(!hours(cur))cur=today;
+let mday=today,anim=true,cf='recent';
 
 const dayBk=k=>S.bk.filter(b=>b.date===k).sort((a,b)=>toMin(a.t)-toMin(b.t));
-const isPause=b=>b.svc==='Pauză';
-
 function freeTimes(k){
   const h=hours(k);if(!h)return[];
   const list=dayBk(k),out=[],st=S.step,end=toMin(h.e);
   const lim=k===today?nowMin():(k<today?1e9:-1);
-  for(let m=toMin(h.s);m+st<=end;m+=st){
-    if(m<lim)continue;
-    if(!list.some(b=>toMin(b.t)<m+st&&toMin(b.t)+b.d>m))out.push(toT(m));
-  }
+  for(let m=toMin(h.s);m+st<=end;m+=st){if(m<lim)continue;if(!list.some(b=>toMin(b.t)<m+st&&toMin(b.t)+b.d>m))out.push(toT(m))}
   return out;
 }
+const isPast=b=>b.date<today||(b.date===today&&toMin(b.t)+b.d<=nowMin());
 
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+// ui helpers
+let toastFn=null;
+function toast(t,act,fn){const e=$('#toast');$('#toastt').textContent=t;toastFn=fn||null;e.classList.toggle('act',!!fn);if(act)$('#toastb').textContent=act;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),fn?5000:1900)}
+$('#toastb').addEventListener('click',()=>{const f=toastFn;$('#toast').classList.remove('on');if(f)f()});
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiat')}catch(e){toast('Nu s-a putut copia')}}
+const openS=id=>{$('#'+id).classList.add('open')};
+const closeS=id=>{$('#'+id).classList.remove('open')};
+$$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))s.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$$('.sheet.open').pop();if(o)o.classList.remove('open')}});
+let askFn=null;
+function ask(title,text,ok,fn){$('#mt').textContent=title;$('#mtx').textContent=text;$('#mok').textContent=ok;askFn=fn;openS('modal')}
+$('#mok').addEventListener('click',()=>{closeS('modal');if(askFn)askFn()});
+function countUp(root){
+  root.querySelectorAll('[data-n]').forEach(el=>{
+    const to=Number(el.dataset.n),suf=el.dataset.s||'';
+    if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches||to<=0){el.textContent=to.toLocaleString('ro-RO')+suf;return}
+    const t0=performance.now(),dur=700;
+    const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;el.textContent=Math.round(to*e).toLocaleString('ro-RO')+suf;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+const kpi=(n,l,suf,cls)=>`<div class="kpi ${cls||''}"><b class="num" data-n="${Math.round(n)||0}" data-s="${suf||''}">${Math.round(n)||0}${suf||''}</b><span>${l}</span></div>`;
 
+// ---------- AGENDA ----------
 function renderDays(){
   let h='';
   for(let i=-3;i<21;i++){
@@ -327,66 +639,178 @@ function renderDays(){
   }
   $('#days').innerHTML=h;
 }
-
-function card(b){
+function card(b,i){
   const e=toMin(b.t)+b.d;
-  if(isPause(b))return `<button class="bk pause" data-id="${b.id}"><span class="t">${b.t}<small>${toT(e)}</small></span><span><span class="n">${esc(b.name||'Pauză')}</span></span><span></span></button>`;
-  return `<div class="bk${b.d>S.step?' tall':''}${b.st?' '+b.st:''}" data-id="${b.id}" role="button" tabindex="0">
-    <span class="t">${b.t}<small>${toT(e)}</small></span>
+  if(isPause(b))return `<button class="bk pause" data-id="${b.id}" style="--i:${i}"><span class="t">${b.t}<small>${toT(e)}</small></span><span class="n">${esc(b.name||'Pauză')}</span></button>`;
+  return `<div class="bk${b.st?' '+b.st:''}" data-id="${b.id}" role="button" tabindex="0" style="--i:${i}">
+    <span class="t">${b.t}<small>${toT(e)}</small></span>${av(b.name)}
     <span><span class="n">${esc(b.name)}</span><br><span class="s">${esc(b.svc)}${b.note?' · '+esc(b.note):''}</span></span>
-    <span class="p">${Number(b.price)||0} lei</span>
-    <span class="acts"><button class="chip gata${b.st==='gata'?' sel':''}" data-st="gata">Gata ✓</button><button class="chip absent${b.st==='absent'?' sel':''}" data-st="absent">Nu a venit</button>${b.ex?'<span class="tag">exemplu</span>':''}</span>
+    <span class="p num">${Number(b.price)||0} lei</span>
+    <span class="acts"><button class="chip gata${b.st==='gata'?' sel':''}" data-st="gata"><svg width="14" height="14"><use href="#i-check"/></svg>Gata</button><button class="chip absent${b.st==='absent'?' sel':''}" data-st="absent">Nu a venit</button>${b.ex?'<span class="tag">exemplu</span>':''}</span>
   </div>`;
 }
-
+const free=(m,lim,i)=>`<button class="free${m<lim?' past':''}" data-t="${toT(m)}" style="--i:${i}"><b>${toT(m)}</b><span><svg><use href="#i-plus"/></svg>Liber · programează</span></button>`;
 function renderSlots(){
   const h=hours(cur),list=dayBk(cur),st=S.step;
   $('#dlabel').textContent=label(cur)+(cur===today?' · azi':'');
-  $('#slh').textContent=cur===today?'Programările de azi':'Programări · '+label(cur);
-  if(!h){
-    $('#slots').innerHTML=`<div class="closed"><p>Închis în ziua asta.</p><button class="btn" id="openday">Deschide ziua</button></div>`;
-  }else{
-    let html='',m=toMin(h.s);const end=toMin(h.e),shown=new Set();
-    const lim=cur===today?nowMin():(cur<today?1e9:-1);
-    list.filter(b=>toMin(b.t)<m).forEach(b=>{html+=card(b);shown.add(b.id)});
+  $('#slh').textContent=cur===today?'Programările de azi':cur===add(today,1)?'Programările de mâine':'Programările zilei';
+  const box=$('#slots');box.classList.toggle('anim',anim);
+  if(!h){box.innerHTML=`<div class="empty"><p>Închis în ziua asta</p><button class="btn" id="openday">Deschide ziua</button></div>`}
+  else{
+    let html='',m=toMin(h.s),i=0;const end=toMin(h.e),shown=new Set(),lim=cur===today?nowMin():(cur<today?1e9:-1);
+    list.filter(b=>toMin(b.t)<m).forEach(b=>{html+=card(b,i++);shown.add(b.id)});
     while(m<end){
       const b=list.find(x=>!shown.has(x.id)&&toMin(x.t)>=m&&toMin(x.t)<m+st);
-      if(b){shown.add(b.id);if(toMin(b.t)>m){html+=free(m,lim);}html+=card(b);m=Math.max(m+st,toMin(b.t)+b.d);continue}
+      if(b){shown.add(b.id);if(toMin(b.t)>m)html+=free(m,lim,i++);html+=card(b,i++);m=Math.max(m+st,toMin(b.t)+b.d);continue}
       if(list.some(x=>toMin(x.t)<m&&toMin(x.t)+x.d>m)){m+=st;continue}
-      html+=free(m,lim);m+=st;
+      html+=free(m,lim,i++);m+=st;
     }
-    list.filter(b=>!shown.has(b.id)).forEach(b=>html+=card(b));
-    $('#slots').innerHTML=html;
+    list.filter(b=>!shown.has(b.id)).forEach(b=>html+=card(b,i++));
+    box.innerHTML=html;
   }
-  $('#samplenote').innerHTML=S.bk.some(b=>b.ex)?'Programările marcate „exemplu” sunt de probă. <button class="chip" id="clearex">Șterge exemplele</button>':'';
+  $('#samplenote').textContent=S.bk.some(b=>b.ex)?'Programările marcate „exemplu” sunt de probă. Le ștergi din Setări.':'';
 }
-const free=(m,lim)=>`<button class="free${m<lim?' past':''}" data-t="${toT(m)}"><b>${toT(m)}</b><span>Liber · programează</span></button>`;
-
-function renderStats(){
-  const l=dayBk(cur).filter(b=>!isPause(b)),ok=l.filter(b=>b.st!=='absent');
-  const money=ok.reduce((s,b)=>s+(Number(b.price)||0),0);
-  const fr=freeTimes(cur).length;
-  const it=[[l.length,l.length===1?'programare':'programări'],[fr,'sloturi libere'],[money+' lei','încasări estimate','money']];
-  $('#stats').innerHTML=it.map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
-}
-
-function renderSide(){
+function renderAgendaSide(){
   const h=hours(cur);
-  $('#hs').value=h?h.s:'';$('#he').value=h?h.e:'';
-  $('#hs').disabled=$('#he').disabled=!h;
+  $('#hs').value=h?h.s:'';$('#he').value=h?h.e:'';$('#hs').disabled=$('#he').disabled=!h;
   $('#step').value=String(S.step);
   $('#closeday').textContent=h?'Închis în ziua asta':'Deschide ziua';
-  $('#applywd').textContent='Aplică la toate zilele de '+ZI[parse(cur).getDay()].toLowerCase();
-  const ft=freeTimes(cur);
+  const l=dayBk(cur).filter(b=>!isPause(b)),ok=l.filter(b=>b.st!=='absent');
+  const fr=freeTimes(cur);
+  $('#stats').innerHTML=kpi(l.length,l.length===1?'programare':'programări')+kpi(fr.length,'sloturi libere')+kpi(ok.reduce((s,b)=>s+(Number(b.price)||0),0),'încasări estimate',' lei','hl');
+  countUp($('#stats'));
   const when=cur===today?'azi':cur===add(today,1)?'mâine':label(cur).toLowerCase();
-  $('#sharetxt').textContent=!h?'Închis în ziua asta.':ft.length?`Locuri libere ${when} la ${S.shop}:\n${ft.join(', ')}\nScrie-mi și te programez.`:`${S.shop}: ${when} e full. Scrie-mi pentru altă zi.`;
+  $('#sharetxt').textContent=!h?'Închis în ziua asta.':fr.length?`Locuri libere ${when} la ${S.shop}:\n${fr.join(', ')}\nScrie-mi și te programez.`:`${S.shop}: ${when} e full. Scrie-mi pentru altă zi.`;
 }
 
-function render(){$('#shop').textContent=S.shop;renderDays();renderSlots();renderStats();renderSide();save()}
+// ---------- CLIENTS ----------
+const ckey=b=>{const d=String(b.phone||'').replace(/\D/g,'');return d.length>=6?'p'+d.slice(-9):'n'+String(b.name).trim().toLowerCase()};
+function clients(){
+  const m=new Map();
+  for(const b of S.bk){if(isPause(b)||!b.name)continue;const k=ckey(b);let c=m.get(k);if(!c){c={k,name:b.name,phone:'',bk:[]};m.set(k,c)}if(b.phone)c.phone=b.phone;c.name=b.name;c.bk.push(b)}
+  for(const c of m.values()){
+    c.bk.sort((a,b)=>(a.date+a.t).localeCompare(b.date+b.t));
+    c.done=c.bk.filter(b=>b.st==='gata'||(isPast(b)&&b.st!=='absent'));
+    c.abs=c.bk.filter(b=>b.st==='absent').length;
+    c.spent=c.done.reduce((s,b)=>s+(Number(b.price)||0),0);
+    c.last=c.done.length?c.done[c.done.length-1]:null;
+    c.next=c.bk.find(b=>!isPast(b)&&b.st!=='absent')||null;
+    c.days=c.last?diffDays(c.last.date,today):null;
+    const f={};c.done.forEach(b=>f[b.svc]=(f[b.svc]||0)+1);c.fav=Object.keys(f).sort((a,b)=>f[b]-f[a])[0]||'';
+    if(c.done.length>1){const gaps=[];for(let i=1;i<c.done.length;i++)gaps.push(diffDays(c.done[i-1].date,c.done[i].date));c.every=Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)}else c.every=null;
+    c.late=!c.next&&c.days!=null&&c.days>Math.max(35,(c.every||0)*1.5);
+  }
+  return [...m.values()];
+}
+function renderClients(){
+  const all=clients(),q=$('#cq').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+  let l=all.filter(c=>!q||c.name.toLowerCase().includes(q)||(qd&&String(c.phone).replace(/\D/g,'').includes(qd)));
+  if(cf==='recent')l.sort((a,b)=>((b.next||b.last||{}).date||'').localeCompare((a.next||a.last||{}).date||''));
+  if(cf==='fideli')l.sort((a,b)=>b.done.length-a.done.length||b.spent-a.spent);
+  if(cf==='inactivi'){l=l.filter(c=>c.late);l.sort((a,b)=>b.days-a.days)}
+  if(cf==='az')l.sort((a,b)=>a.name.localeCompare(b.name,'ro'));
+  const month=today.slice(0,7),newM=all.filter(c=>c.bk[0]&&c.bk[0].date.startsWith(month)).length;
+  $('#ch').textContent=all.length+(all.length===1?' client':' clienți');
+  $('#cstats').innerHTML=kpi(all.filter(c=>c.done.length>=3).length,'clienți fideli (3+ vizite)')+kpi(newM,'clienți noi luna asta')+kpi(all.filter(c=>c.late).length,'n-au mai venit de mult','','hl');
+  countUp($('#cstats'));
+  const box=$('#clist');box.classList.toggle('anim',anim);
+  box.innerHTML=l.length?l.slice(0,300).map((c,i)=>`<button class="crow" data-k="${esc(c.k)}" style="--i:${Math.min(i,14)}">${av(c.name)}<span><span class="n">${esc(c.name)}</span><span class="m"><span>${c.done.length} ${c.done.length===1?'vizită':'vizite'}</span>${c.last?`<span>ultima ${ago(c.days)}</span>`:''}${c.next?`<span class="badge ok">programat ${short(c.next.date)}, ${c.next.t}</span>`:''}${c.late?`<span class="badge warn">de readus</span>`:''}${c.abs?`<span class="badge red">${c.abs===1?'o neprezentare':c.abs+' neprezentări'}</span>`:''}</span></span><span class="v num">${lei(c.spent)}<small>total</small></span></button>`).join(''):`<div class="empty"><p>${q?'Niciun client găsit':cf==='inactivi'?'Toți clienții au venit recent':'Încă nu ai clienți'}</p><span class="muted small">${q||cf==='inactivi'?'':'Clienții apar aici automat după prima programare.'}</span></div>`;
+  $('#cl-list').innerHTML=all.map(c=>`<option value="${esc(c.name)}">`).join('');
+}
+function waNum(p){const d=String(p||'').replace(/\D/g,'');if(d.length<9)return null;return d.startsWith('0')?'4'+d:d}
+function openClient(k){
+  const c=clients().find(x=>x.k===k);if(!c)return;
+  const w=waNum(c.phone),first=c.name.split(' ')[0];
+  const msg=`Salut ${first}! Au trecut ${c.days!=null?Math.max(1,Math.round(c.days/7)):''} săptămâni de la ultimul tuns. Vrei să te programez săptămâna asta? ${S.shop}`;
+  $('#cbody').innerHTML=`<div class="grab"></div>
+   <div style="display:flex;gap:12px;align-items:center">${av(c.name)}<div><h3 style="margin:0">${esc(c.name)}</h3><span class="muted">${esc(c.phone||'fără telefon')}</span></div></div>
+   <div class="ckpis"><div><b class="num">${c.done.length}</b><span>vizite</span></div><div><b class="num">${lei(c.spent)}</b><span>cheltuit</span></div><div><b>${c.every?c.every+' zile':'–'}</b><span>vine o dată la</span></div></div>
+   <p class="small" style="margin:0 0 6px">${c.last?`Ultima vizită: <b>${label(c.last.date)}</b> (${ago(c.days)})`:'Nicio vizită încă'}${c.fav?` · preferă <b>${esc(c.fav)}</b>`:''}</p>
+   ${c.next?`<p class="small" style="margin:0 0 6px">Următoarea programare: <b>${label(c.next.date)}, ${c.next.t}</b></p>`:''}
+   ${c.abs?`<p class="small" style="margin:0 0 6px;color:var(--red)">Nu a venit de ${c.abs===1?'o dată':c.abs+' ori'}.</p>`:''}
+   <label style="margin-top:10px">Notițe despre client<textarea id="c-note" placeholder="ex. fade mic, vorbește mult despre fotbal">${esc(S.notes[c.k]||'')}</textarea></label>
+   <div class="btns"><button class="btn red" id="c-book">Programează</button>${w?`<a class="btn line" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}">Trimite reminder</a>`:''}${c.phone?`<button class="btn line" id="c-copy">Copiază telefonul</button>`:''}<button class="btn line" data-close>Închide</button></div>
+   <h2 style="margin-top:20px">Istoric</h2>
+   <ul class="hist">${c.bk.slice().reverse().slice(0,40).map(b=>`<li><span>${short(b.date)}${b.date.slice(0,4)!==today.slice(0,4)?' '+b.date.slice(0,4):''}, ${b.t} · ${esc(b.svc)}</span><span class="num">${b.st==='absent'?'<span class="badge red">absent</span>':isPast(b)||b.st==='gata'?(Number(b.price)||0)+' lei':'<span class="badge ok">viitor</span>'}</span></li>`).join('')}</ul>`;
+  $('#c-note').addEventListener('change',e=>{snap();const v=e.target.value.trim();if(v)S.notes[c.k]=v;else delete S.notes[c.k];save();toast('Notiță salvată')});
+  $('#c-book').addEventListener('click',()=>{closeS('csheet');const f=freeTimes(cur)[0]||freeTimes(today)[0];go('agenda');openForm(null,f,{name:c.name,phone:c.phone,svc:c.fav})});
+  const cp=$('#c-copy');if(cp)cp.addEventListener('click',()=>copy(c.phone));
+  openS('csheet');
+}
 
-// form
+// ---------- MONEY ----------
+function dayMoney(k){
+  const l=dayBk(k).filter(b=>!isPause(b));
+  const got=l.filter(b=>b.st==='gata'),open=l.filter(b=>!b.st),abs=l.filter(b=>b.st==='absent');
+  return{l,got,open,abs,cash:got.reduce((s,b)=>s+(Number(b.price)||0),0),plan:l.filter(b=>b.st!=='absent').reduce((s,b)=>s+(Number(b.price)||0),0)};
+}
+function renderMoney(){
+  const m=dayMoney(mday);
+  $('#mlabel').textContent=label(mday)+(mday===today?' · azi':'');
+  $('#mbig').innerHTML=`<span data-n="${m.cash}">${m.cash}</span><small>lei</small>`;countUp($('#mbig'));
+  $('#mstats').innerHTML=kpi(m.plan,'programat în total',' lei')+kpi(m.got.length,'clienți serviți')+kpi(m.abs.length,'neprezentări','', 'hl');
+  countUp($('#mstats'));
+  const pastOpen=m.open.filter(isPast);
+  $('#closebox').innerHTML=pastOpen.length?`<div class="head"><h2>Închide ziua</h2></div><p style="margin:0" class="muted">Ai ${pastOpen.length} ${pastOpen.length===1?'programare trecută nebifată':'programări trecute nebifate'}, în valoare de ${lei(pastOpen.reduce((s,b)=>s+(Number(b.price)||0),0))}. Bifează-le ca să ai încasările corecte.</p><div class="btns"><button class="btn red" id="markall"><svg><use href="#i-check"/></svg>Marchează toate ca gata</button><button class="btn line" id="goday">Vezi în agendă</button></div>`
+   :m.l.length?`<div class="head"><h2>Ziua e la zi</h2><span class="badge ok">${m.got.length+m.abs.length}/${m.l.length} bifate</span></div><p style="margin:0" class="muted">${m.open.length?`Mai ai ${m.open.length} ${m.open.length===1?'programare':'programări'} de făcut, în valoare de ${lei(m.open.reduce((s,b)=>s+(Number(b.price)||0),0))}.`:'Toate programările sunt bifate.'}</p>`
+   :`<div class="head"><h2>Nicio programare în ziua asta</h2></div>`;
+  // 7 days
+  const ks=[];for(let i=6;i>=0;i--)ks.push(add(mday,-i));
+  const ds=ks.map(k=>({k,...dayMoney(k)})),mx=Math.max(1,...ds.map(d=>d.plan));
+  $('#w7').textContent=lei(ds.reduce((s,d)=>s+d.cash,0));
+  const bx=$('#bars');bx.classList.toggle('anim',anim);
+  bx.innerHTML=ds.map((d,i)=>`<button class="bar7${d.k===mday?' sel':''}" data-k="${d.k}" style="--i:${i}" title="${label(d.k)}"><span class="v num">${d.cash||''}</span><span class="col" style="height:${Math.max(3,d.plan/mx*100)}%"><i style="height:${d.plan?d.cash/d.plan*100:0}%"></i></span><span class="d">${ZS[parse(d.k).getDay()]} ${parse(d.k).getDate()}</span></button>`).join('');
+  // month
+  const mo=mday.slice(0,7),ml=S.bk.filter(b=>b.date.startsWith(mo)&&!isPause(b)),mg=ml.filter(b=>b.st==='gata');
+  const mcash=mg.reduce((s,b)=>s+(Number(b.price)||0),0);
+  const byDay={};mg.forEach(b=>byDay[b.date]=(byDay[b.date]||0)+(Number(b.price)||0));
+  const best=Object.keys(byDay).sort((a,b)=>byDay[b]-byDay[a])[0];
+  const pm=parse(mday);$('#mmh').textContent=LU[pm.getMonth()][0].toUpperCase()+LU[pm.getMonth()].slice(1)+' '+pm.getFullYear();
+  $('#mfig').innerHTML=`<div><b class="num">${lei(mcash)}</b><span>încasat</span></div><div><b class="num">${mg.length}</b><span>clienți serviți</span></div><div><b class="num">${lei(mg.length?mcash/mg.length:0)}</b><span>medie pe client</span></div><div><b>${best?short(best):'–'}</b><span>cea mai bună zi${best?' · '+lei(byDay[best]):''}</span></div>`;
+  const bs={};mg.forEach(b=>{bs[b.svc]=bs[b.svc]||{n:0,s:0};bs[b.svc].n++;bs[b.svc].s+=Number(b.price)||0});
+  const sv=Object.entries(bs).sort((a,b)=>b[1].s-a[1].s),smx=Math.max(1,...sv.map(x=>x[1].s));
+  $('#msv').innerHTML=sv.length?sv.map(([n,v])=>`<div class="hrow"><span>${esc(n)} <span class="muted">· ${v.n}</span></span><span class="tr"><i style="width:${v.s/smx*100}%"></i></span><b class="num">${lei(v.s)}</b></div>`).join(''):'<p class="muted" style="margin:0">Nimic încasat încă luna asta.</p>';
+}
+
+// ---------- SETTINGS ----------
+function renderSettings(){
+  $('#s-shop').value=S.shop;$('#s-step').value=String(S.step);
+  $('#s-svc').innerHTML=S.svc.map((s,i)=>`<div class="svrow" data-i="${i}"><label>${i?'':'Serviciu'}<input data-f="n" value="${esc(s.n)}" aria-label="Serviciu"></label><label>${i?'':'Minute'}<input data-f="d" type="number" min="5" step="5" value="${s.d}" aria-label="Minute"></label><label>${i?'':'Lei'}<input data-f="p" type="number" min="0" step="5" value="${s.p}" aria-label="Lei"></label><button type="button" data-del aria-label="Șterge serviciul"><svg><use href="#i-x"/></svg></button></div>`).join('');
+  $('#s-week').innerHTML=[1,2,3,4,5,6,0].map(d=>{const w=S.week[d];return `<div class="wkrow" data-d="${d}"><label class="sw"><input type="checkbox" data-f="o"${w?' checked':''}>${ZI[d]}</label><input type="time" data-f="s" step="900" value="${w?w[0]:'09:00'}"${w?'':' disabled'} aria-label="De la"><input type="time" data-f="e" step="900" value="${w?w[1]:'19:00'}"${w?'':' disabled'} aria-label="Până la"></div>`}).join('');
+  $('#s-acc').textContent=user?'Conectat ca '+(user.email||'')+'. Datele se sincronizează pe toate dispozitivele.':'Nu ești conectat. Datele stau doar pe acest dispozitiv.';
+  $('#s-login').hidden=!!user||!sb;$('#s-logout').hidden=!user;
+}
+
+function render(full){
+  ensure();$('#shopname').textContent=S.shop;
+  renderDays();renderSlots();renderAgendaSide();renderClients();renderMoney();
+  if(full||route!=='setari')renderSettings();
+  save();anim=false;
+}
+
+// ---------- ROUTING ----------
+const R=['agenda','clienti','incasari','setari'];
+let route='agenda';
+function go(r){if(location.hash!=='#'+r)location.hash=r;else show(r)}
+function show(r){
+  if(!R.includes(r))r='agenda';
+  route=r;
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));
+  $$('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+  anim=true;
+  if(r==='agenda'){renderSlots();renderAgendaSide();const on=$('.day.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
+  if(r==='clienti')renderClients();
+  if(r==='incasari')renderMoney();
+  if(r==='setari')renderSettings();
+  anim=false;
+  window.scrollTo({top:0});
+}
+$$('[data-r]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.r)));
+$('#brand').addEventListener('click',()=>go('agenda'));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+// ---------- BOOKING FORM ----------
 let editId=null;
-$('#f-svc').innerHTML=SV.map((s,i)=>`<option value="${i}">${s.n}${s.p?' · '+s.p+' lei':''}</option>`).join('');
 function timesFor(k,extra){
   const h=hours(k)||{s:'09:00',e:'19:00'},o=[];
   for(let m=toMin(h.s);m<toMin(h.e);m+=S.step)o.push(toT(m));
@@ -394,35 +818,31 @@ function timesFor(k,extra){
   return o;
 }
 function fillTimes(sel){const k=$('#f-date').value||cur;$('#f-time').innerHTML=timesFor(k,sel).map(t=>`<option${t===sel?' selected':''}>${t}</option>`).join('')}
-function waLink(b){
-  const d=String(b.phone||'').replace(/\D/g,'');if(d.length<9)return null;
-  const n=d.startsWith('0')?'4'+d:d;
-  return 'https://wa.me/'+n+'?text='+encodeURIComponent(confirmTxt(b));
-}
 const confirmTxt=b=>`Salut ${b.name.split(' ')[0]}! Te aștept ${label(b.date).toLowerCase()}, la ora ${b.t}, pentru ${b.svc.toLowerCase()}. Dacă nu mai poți, dă-mi un semn. ${S.shop}`;
-function openForm(id,t){
-  editId=id;const b=id?S.bk.find(x=>x.id===id):null;
+function openForm(id,t,pre){
+  editId=id;const b=id?S.bk.find(x=>x.id===id):null,sv=SVC();
+  $('#f-svc').innerHTML=sv.map((s,i)=>`<option value="${i}">${esc(s.n)}${s.p?' · '+s.p+' lei':''}</option>`).join('');
   $('#fh').textContent=b?(isPause(b)?'Pauză':'Programare'):'Programare nouă';
-  $('#f-name').value=b?b.name:'';$('#f-phone').value=b?b.phone:'';
-  const si=b?Math.max(0,SV.findIndex(s=>s.n===b.svc)):0;
+  $('#f-name').value=b?b.name:(pre&&pre.name)||'';$('#f-phone').value=b?b.phone:(pre&&pre.phone)||'';
+  let si=Math.max(0,sv.findIndex(s=>s.n===(b?b.svc:pre&&pre.svc)));
   $('#f-svc').value=String(si);
   $('#f-date').value=b?b.date:cur;
   fillTimes(b?b.t:t);
-  $('#f-dur').value=String(b?b.d:SV[si].d);
-  $('#f-price').value=b?b.price:SV[si].p;
+  $('#f-dur').value=String(b?b.d:sv[si].d);
+  $('#f-price').value=b?b.price:sv[si].p;
   $('#f-note').value=b?b.note:'';
   $('#ferr').textContent='';
   $('#fdel').style.display=$('#fcopy').style.display=b?'':'none';
-  const w=b&&waLink(b);$('#fwa').style.display=w?'':'none';if(w)$('#fwa').href=w;
-  $('#sheet').classList.add('open');
-  setTimeout(()=>$('#f-name').focus(),30);
+  const w=b&&waNum(b.phone);$('#fwa').style.display=w?'':'none';if(w)$('#fwa').href='https://wa.me/'+w+'?text='+encodeURIComponent(confirmTxt(b));
+  openS('sheet');
+  if(!b&&!(pre&&pre.name))setTimeout(()=>$('#f-name').focus(),320);
 }
-const closeForm=()=>$('#sheet').classList.remove('open');
-$('#f-svc').addEventListener('change',()=>{const s=SV[$('#f-svc').value];$('#f-dur').value=String(s.d);$('#f-price').value=s.p;if(s.n==='Pauză'&&!$('#f-name').value)$('#f-name').value='Pauză'});
+$('#f-svc').addEventListener('change',()=>{const s=SVC()[$('#f-svc').value];$('#f-dur').value=String(s.d);$('#f-price').value=s.p;if(s.n==='Pauză'&&!$('#f-name').value)$('#f-name').value='Pauză'});
 $('#f-date').addEventListener('change',()=>fillTimes($('#f-time').value));
+$('#f-name').addEventListener('change',()=>{const n=$('#f-name').value.trim().toLowerCase();const c=clients().find(x=>x.name.toLowerCase()===n);if(c){if(!$('#f-phone').value)$('#f-phone').value=c.phone;if(c.fav&&!editId){const i=SVC().findIndex(s=>s.n===c.fav);if(i>=0){$('#f-svc').value=String(i);$('#f-svc').dispatchEvent(new Event('change'))}}}});
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
-  const s=SV[$('#f-svc').value];
+  const s=SVC()[$('#f-svc').value];
   const nb={id:editId||uid(),date:$('#f-date').value||cur,t:$('#f-time').value,d:Number($('#f-dur').value),name:$('#f-name').value.trim(),phone:$('#f-phone').value.trim(),svc:s.n,price:Number($('#f-price').value)||0,note:$('#f-note').value.trim(),st:''};
   if(!nb.name){$('#ferr').textContent='Scrie numele clientului.';return}
   const a=toMin(nb.t),z=a+nb.d;
@@ -433,70 +853,80 @@ $('#f').addEventListener('submit',e=>{
   snap();
   const old=S.bk.findIndex(b=>b.id===nb.id);
   if(old>=0){nb.st=S.bk[old].st;S.bk[old]=nb}else S.bk.push(nb);
-  cur=nb.date;closeForm();render();toast(old>=0?'Salvat':'Programat '+nb.name);
+  cur=nb.date;closeS('sheet');render();toast(old>=0?'Salvat':'Programat '+nb.name);
 });
-$('#fcancel').addEventListener('click',closeForm);
-$('#fdel').addEventListener('click',()=>{snap();S.bk=S.bk.filter(b=>b.id!==editId);closeForm();render();toast('Șters · poți anula')});
+$('#fdel').addEventListener('click',()=>{snap();S.bk=S.bk.filter(b=>b.id!==editId);closeS('sheet');render();toast('Programare ștearsă','Anulează',doUndo)});
 $('#fcopy').addEventListener('click',()=>{const b=S.bk.find(x=>x.id===editId);if(b)copy(confirmTxt(b))});
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeForm()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
 
-// slots
+// ---------- AGENDA EVENTS ----------
 $('#slots').addEventListener('click',e=>{
   const st=e.target.closest('[data-st]');
-  if(st){const b=S.bk.find(x=>x.id===st.closest('[data-id]').dataset.id);snap();b.st=b.st===st.dataset.st?'':st.dataset.st;render();return}
-  if(e.target.id==='openday'){snap();const w=S.week[parse(cur).getDay()]||['09:00','19:00'];S.days[cur]={s:w[0],e:w[1]};render();return}
+  if(st){const b=S.bk.find(x=>x.id===st.closest('[data-id]').dataset.id);snap();b.st=b.st===st.dataset.st?'':st.dataset.st;render();if(b.st==='gata')toast(`+${Number(b.price)||0} lei încasat`);return}
+  if(e.target.id==='openday'){snap();const w=S.week[parse(cur).getDay()]||['09:00','19:00'];S.days[cur]={s:w[0],e:w[1]};anim=true;render();return}
   const f=e.target.closest('.free');if(f){openForm(null,f.dataset.t);return}
   const c=e.target.closest('[data-id]');if(c)openForm(c.dataset.id);
 });
 $('#slots').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.bk'))openForm(e.target.dataset.id)});
-$('#samplenote').addEventListener('click',e=>{if(e.target.id==='clearex'){snap();S.bk=S.bk.filter(b=>!b.ex);render();toast('Exemple șterse')}});
-
-// days
-$('#days').addEventListener('click',e=>{const d=e.target.closest('.day');if(d){cur=d.dataset.k;render()}});
-const sc=n=>$('#days').scrollBy({left:n*216,behavior:'smooth'});
+$('#days').addEventListener('click',e=>{const d=e.target.closest('.day');if(d){cur=d.dataset.k;anim=true;render()}});
+const sc=n=>$('#days').scrollBy({left:n*210,behavior:'smooth'});
 $('#prev').addEventListener('click',()=>sc(-1));$('#next').addEventListener('click',()=>sc(1));
 $('#days').addEventListener('keydown',e=>{if(e.key==='ArrowRight')sc(1);if(e.key==='ArrowLeft')sc(-1)});
-
-// side
 const setHours=()=>{const s=$('#hs').value,e=$('#he').value;if(!s||!e||toMin(e)<=toMin(s))return;snap();S.days[cur]={s,e};render()};
 $('#hs').addEventListener('change',setHours);$('#he').addEventListener('change',setHours);
-$('#step').addEventListener('change',()=>{snap();S.step=Number($('#step').value);render()});
-$('#closeday').addEventListener('click',()=>{snap();if(hours(cur))S.days[cur]=null;else{const w=S.week[parse(cur).getDay()]||['09:00','19:00'];S.days[cur]={s:w[0],e:w[1]}}render()});
-$('#applywd').addEventListener('click',()=>{snap();const wd=parse(cur).getDay(),h=hours(cur);S.week[wd]=h?[h.s,h.e]:null;for(const k in S.days)if(parse(k).getDay()===wd&&k>=today)delete S.days[k];render();toast('Aplicat pentru fiecare '+ZI[wd].toLowerCase())});
+$('#step').addEventListener('change',()=>{snap();S.step=Number($('#step').value);render(true)});
+$('#closeday').addEventListener('click',()=>{snap();if(hours(cur))S.days[cur]=null;else{const w=S.week[parse(cur).getDay()]||['09:00','19:00'];S.days[cur]={s:w[0],e:w[1]}}anim=true;render()});
 $('#copyfree').addEventListener('click',()=>copy($('#sharetxt').textContent));
-$('#undo').addEventListener('click',()=>{const p=undo.pop();if(p){S=JSON.parse(p);render();toast('Anulat')}$('#undo').disabled=!undo.length});
-$('#shop').addEventListener('click',()=>{
-  const h1=$('#shop');const i=document.createElement('input');i.id='shopin';i.value=S.shop;i.style.cssText='font:inherit;background:transparent;color:#fff;border:0;border-bottom:2px solid #fff;border-radius:0;padding:0;width:100%';
-  h1.replaceWith(i);i.focus();i.select();
-  const done=()=>{const v=i.value.trim();if(v&&v!==S.shop){snap();S.shop=v}i.replaceWith(h1);render()};
-  i.addEventListener('blur',done);i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()});
-});
-$('#q').addEventListener('input',()=>{
-  const q=$('#q').value.trim().toLowerCase();
-  if(q.length<2){$('#res').innerHTML='';return}
-  const r=S.bk.filter(b=>!isPause(b)&&(b.name.toLowerCase().includes(q)||String(b.phone).replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§'))).sort((a,b)=>(b.date+b.t).localeCompare(a.date+a.t)).slice(0,12);
-  $('#res').innerHTML=r.length?r.map(b=>`<li><button data-k="${b.date}"><b>${esc(b.name)}</b> · ${esc(b.svc)}<br><small>${label(b.date)}, ${b.t}${b.phone?' · '+esc(b.phone):''}</small></button></li>`).join(''):'<li class="note">Niciun client găsit.</li>';
-});
-$('#res').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;render();window.scrollTo({top:0,behavior:'smooth'})}});
+$('#undo').addEventListener('click',doUndo);
 
-render();
-const on=document.querySelector('.day.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
-setInterval(()=>{if(cur===today&&!$('#sheet').classList.contains('open'))renderSlots()},60000);
+// ---------- CLIENT EVENTS ----------
+$('#cq').addEventListener('input',()=>renderClients());
+$('#cfilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;cf=b.dataset.f;$$('#cfilter .chip').forEach(x=>x.classList.toggle('on',x===b));anim=true;renderClients();anim=false});
+$('#clist').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(r)openClient(r.dataset.k)});
 
-// cont + sincronizare
-const LM='agenda-frizerie-local';
+// ---------- MONEY EVENTS ----------
+$('#mprev').addEventListener('click',()=>{mday=add(mday,-1);anim=true;renderMoney();anim=false});
+$('#mnext').addEventListener('click',()=>{mday=add(mday,1);anim=true;renderMoney();anim=false});
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){mday=b.dataset.k;renderMoney()}});
+$('#closebox').addEventListener('click',e=>{
+  if(e.target.closest('#markall')){const l=dayMoney(mday).open.filter(isPast);snap();l.forEach(b=>b.st='gata');anim=true;render();toast(`${l.length} bifate · +${lei(l.reduce((s,b)=>s+(Number(b.price)||0),0))}`,'Anulează',doUndo)}
+  if(e.target.closest('#goday')){cur=mday;go('agenda')}
+});
+
+// ---------- SETTINGS EVENTS ----------
+$('#s-shop').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&v!==S.shop){snap();S.shop=v;render();toast('Nume salvat')}});
+$('#s-step').addEventListener('change',e=>{snap();S.step=Number(e.target.value);render();toast('Salvat')});
+$('#s-svc').addEventListener('change',e=>{
+  const r=e.target.closest('[data-i]');if(!r)return;const s=S.svc[r.dataset.i],f=e.target.dataset.f;snap();
+  if(f==='n'){const v=e.target.value.trim();if(v)s.n=v}else s[f]=Math.max(0,Number(e.target.value)||0);
+  render();toast('Serviciu salvat');
+});
+$('#s-svc').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;if(S.svc.length<2){toast('Trebuie să rămână cel puțin un serviciu');return}snap();S.svc.splice(d.closest('[data-i]').dataset.i,1);render(true);toast('Serviciu șters','Anulează',doUndo)});
+$('#s-addsvc').addEventListener('click',()=>{snap();S.svc.push({n:'Serviciu nou',d:30,p:50});render(true);const ins=$$('#s-svc input[data-f="n"]');const l=ins[ins.length-1];if(l){l.focus();l.select()}});
+$('#s-week').addEventListener('change',e=>{
+  const r=e.target.closest('[data-d]');if(!r)return;const d=r.dataset.d;snap();
+  const o=r.querySelector('[data-f="o"]').checked,s=r.querySelector('[data-f="s"]').value,en=r.querySelector('[data-f="e"]').value;
+  S.week[d]=o?[s||'09:00',en||'19:00']:null;render(true);toast('Program salvat');
+});
+$('#s-clearex').addEventListener('click',()=>{const n=S.bk.filter(b=>b.ex).length;if(!n){toast('Nu mai sunt exemple');return}snap();S.bk=S.bk.filter(b=>!b.ex);anim=true;render();toast(`${n} exemple șterse`,'Anulează',doUndo)});
+$('#s-reset').addEventListener('click',()=>ask('Resetezi aplicația?','Se șterg toate programările, clienții, notițele, programul și prețurile. Rămâne doar numele frizeriei. Poți anula imediat după.','Da, resetează',()=>{snap();S=blank(S.shop);cur=today;mday=today;anim=true;render(true);toast('Aplicația a fost resetată','Anulează',doUndo)}));
+
+// ---------- ACCOUNT ----------
 let signup=false;
 const openLogin=()=>{$('#login').classList.add('open');setTimeout(()=>$('#l-email').focus(),50)};
 const setMode=v=>{signup=v;$('#lgo').textContent=v?'Fă-mi cont':'Intră';$('#lswitch').textContent=v?'Am deja cont':'N-am cont, vreau să-mi fac unul';$('#lmsg').textContent=v?'Alege un email și o parolă de minim 6 caractere. Cu ele intri de pe orice dispozitiv.':'Intră în cont ca să-ți vezi programările pe orice telefon sau laptop.';$('#lerr').textContent=''};
 async function afterLogin(u){
-  user=u;$('#logout').hidden=false;$('#login').classList.remove('open');
+  user=u;$('#login').classList.remove('open');
   try{localStorage.removeItem(LM)}catch(e){}
-  syncMsg('Se încarcă…');
+  syncMsg('Se încarcă','busy');
   const {data,error}=await sb.from('agenda').select('data,updated_at').eq('user_id',u.id).maybeSingle();
-  if(error){syncMsg('Offline');return}
-  if(data){S=data.data;remoteAt=data.updated_at;pulling=true;render();pulling=false;syncMsg('Salvat online')}
-  else await push();
+  if(error){syncMsg('Offline','off');renderSettings();return}
+  if(data){S=data.data;ensure();remoteAt=data.updated_at;pulling=true;anim=true;render(true);pulling=false;syncMsg('Salvat','ok')}
+  else{await push();renderSettings()}
+}
+async function logout(){
+  await sb.auth.signOut();user=null;remoteAt=null;syncMsg('');
+  try{localStorage.removeItem(K)}catch(e){}
+  S=seed();render(true);setMode(false);openLogin();
 }
 if(sb){
   $('#lswitch').addEventListener('click',()=>setMode(!signup));
@@ -508,23 +938,24 @@ if(sb){
     const r=signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
     $('#lgo').disabled=false;
     if(r.error){const m=r.error.message||'';$('#lerr').textContent=/Invalid login/i.test(m)?'Email sau parolă greșită.':/already registered/i.test(m)?'Există deja un cont cu emailul ăsta. Apasă „Am deja cont”.':/Password/i.test(m)?'Parola trebuie să aibă minim 6 caractere.':'Nu a mers: '+m;return}
-    const u=r.data.user||r.data.session?.user;
     if(!r.data.session){$('#lerr').textContent='Contul e creat. Verifică emailul pentru confirmare, apoi intră.';setMode(false);return}
-    afterLogin(u);
+    afterLogin(r.data.session.user);
   });
-  $('#logout').addEventListener('click',async()=>{
-    await sb.auth.signOut();user=null;remoteAt=null;$('#logout').hidden=true;syncMsg('');
-    try{localStorage.removeItem(K)}catch(e){}
-    S=seed();render();setMode(false);openLogin();
-  });
+  $('#s-logout').addEventListener('click',()=>ask('Ieși din cont?','Programările rămân salvate online. Pe dispozitivul ăsta va trebui să intri din nou.','Ieși',logout));
+  $('#s-login').addEventListener('click',()=>{setMode(false);openLogin()});
+  $('#sync').addEventListener('click',()=>{if(!user){setMode(false);openLogin()}else pull()});
   sb.auth.getSession().then(({data})=>{
     if(data.session)afterLogin(data.session.user);
     else{let local=false;try{local=localStorage.getItem(LM)==='1'}catch(e){}if(local)syncMsg('Intră în cont');else openLogin()}
   });
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
   setInterval(()=>{if(document.visibilityState==='visible')pull()},30000);
-  $('#sync').addEventListener('click',()=>{if(!user){setMode(false);openLogin()}});
-}else syncMsg('Doar pe acest telefon');
+}else syncMsg('Doar local');
+
+// boot
+render(true);
+show(location.hash.slice(1)||'agenda');
+setInterval(()=>{if(route==='agenda'&&cur===today&&!anyOpen()){renderSlots();renderAgendaSide()}},60000);
 }
 </script>
 </body>
