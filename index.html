@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda frizeriei</title>
+<meta name="claude:search" content="Agendă de programări pentru o frizerie: frizerul își setează programul pe fiecare zi, vede sloturile libere și ocupate și programează clienți la tuns sau barbă. Are statistici pe zi, căutare de clienți, mesaj de confirmare pe WhatsApp și listă de locuri libere de copiat. Design cu stâlp de frizerie roșu, alb și albastru, ca un calendar de booking sau o agendă de salon.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#14204a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frizeria">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--soft:light-dark(#f4f2ef,#1a1b21);--card:light-dark(#ffffff,#1f2027);--ink:light-dark(#16171c,#f1efea);--mute:light-dark(#62646e,#a3a5b0);--line:light-dark(#e3e0db,#2d2f38);--navy:#14204a;--red:#c41e3a;--blue:#2a4bb0;--ok:light-dark(#1d7a46,#5fd394);--freebg:light-dark(#f7faf6,#16201a);--freeln:light-dark(#cfe3cf,#2b4433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--navy);color:#fff;padding-top:20px;padding-bottom:0;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+h1{font:400 clamp(32px,6vw,50px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;letter-spacing:.5px}
+#shop{background:none;border:0;padding:0;text-align:left;font:inherit;color:#fff;cursor:text}
+.date{font-size:18px;margin:8px 0 14px;color:#c9d2ee}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:18px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:400 30px/1 "Alfa Slab One",Georgia,serif}
+.stats span{font-size:14px;color:#c9d2ee}
+.stats .money b{color:#ff8a9c}
+.pole{width:clamp(54px,9vw,84px);height:auto;display:block;margin-bottom:-6px}
+.pole .mv{animation:mv 2.4s linear infinite}
+@keyframes mv{to{transform:translateY(48px)}}
+@media(prefers-reduced-motion:reduce){.pole .mv{animation:none}}
+.topbtns{position:absolute;top:14px;right:max(5vw,16px);display:flex;gap:8px}
+.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:600}
+.ghost:disabled{opacity:.4;cursor:default}
+.strip{background:var(--red);padding-top:10px;padding-bottom:10px}
+.strip .wrap{display:flex;gap:8px;align-items:center}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:64px;min-height:72px;border-radius:14px;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15}
+.day small{font-size:13px;opacity:.85}
+.day b{font-size:22px}
+.day i{font-style:normal;font-size:13px;opacity:.9}
+.day.off{opacity:.55}
+.day.on{background:#fff;color:var(--red)}
+.day.today small{text-decoration:underline;text-underline-offset:3px}
+.arr{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:#fff;font-size:22px;line-height:1}
+main{padding-top:22px;padding-bottom:40px}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+h2{font:700 21px/1.2 Barlow,sans-serif;margin:0 0 12px}
+.slots{display:flex;flex-direction:column;gap:8px}
+.free{display:flex;align-items:center;gap:14px;min-height:52px;border:1.5px dashed var(--freeln);background:var(--freebg);border-radius:14px;padding:8px 14px;text-align:left;width:100%}
+.free b{font-size:18px;width:54px;flex:none}
+.free span{color:var(--ok);font-weight:600}
+.free:hover{border-style:solid}
+.free.past{opacity:.45}
+.bk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);text-align:left;width:100%;cursor:pointer}
+.bk .t{font-weight:700;font-size:18px;line-height:1.1}
+.bk .t small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.bk .n{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.bk .s{color:var(--mute);font-size:15px}
+.bk .p{font-weight:700;font-size:18px;text-align:right}
+.bk .acts{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600}
+.chip.sel.gata{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chip.sel.absent{background:var(--red);color:#fff;border-color:var(--red)}
+.bk.tall{border-left:6px solid var(--navy)}
+:root[data-theme=dark] .bk.tall{border-left-color:#5b7be0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bk.tall{border-left-color:#5b7be0}}
+.bk.pause{background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--card) 10px 20px)}
+.bk.gata{border-left:6px solid var(--ok)}
+.bk.absent{opacity:.6}
+.bk.absent .n{text-decoration:line-through}
+.tag{font-size:13px;color:var(--mute)}
+.closed{border-radius:16px;background:var(--soft);padding:28px 20px;text-align:center}
+.closed p{margin:0 0 12px;font-size:18px}
+aside{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--soft);border-radius:16px;padding:16px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 10px;width:100%}
+textarea{min-height:76px;resize:vertical}
+.btn{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;background:var(--navy);color:#fff}
+.btn.red{background:var(--red)}
+.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+.res{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.res button{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:6px 12px}
+.res small{color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.sheet{position:fixed;inset:0;background:rgba(10,12,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.sheet form{background:var(--bg);width:min(560px,100%);max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(16px,4vw) 24px}
+@media(min-width:700px){.sheet{align-items:center}.sheet form{border-radius:20px}}
+.sheet h3{font:400 26px/1.1 "Alfa Slab One",Georgia,serif;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2 .full{grid-column:1/-1}
+.err{color:var(--red);font-weight:600;min-height:1.5em;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.toast.on{opacity:1}
+.wa{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="topbtns"><button class="ghost" id="undo" disabled>Anulează</button></div>
+  <div class="wrap">
+    <div>
+      <h1><button id="shop" title="Apasă ca să schimbi numele">Frizeria</button></h1>
+      <p class="date" id="dlabel"></p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <svg class="pole" viewBox="0 0 60 200" aria-hidden="true">
+      <defs>
+        <pattern id="st" width="60" height="48" patternUnits="userSpaceOnUse" patternTransform="skewY(-28)">
+          <rect width="60" height="48" fill="#fff"/><rect width="60" height="15" fill="#c41e3a"/><rect y="24" width="60" height="9" fill="#2a4bb0"/>
+        </pattern>
+        <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".32" stop-color="#fff" stop-opacity=".4"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+        <linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8d93a3"/><stop offset=".4" stop-color="#f2f4f8"/><stop offset="1" stop-color="#7d8394"/></linearGradient>
+        <clipPath id="cp"><rect x="15" y="32" width="30" height="136"/></clipPath>
+      </defs>
+      <circle cx="30" cy="10" r="6" fill="url(#mt)"/>
+      <path d="M12 30 Q12 14 30 14 Q48 14 48 30Z" fill="url(#mt)"/>
+      <g clip-path="url(#cp)"><rect class="mv" x="15" y="-48" width="30" height="270" fill="url(#st)"/><rect x="15" y="32" width="30" height="136" fill="url(#gl)"/></g>
+      <rect x="9" y="27" width="42" height="7" rx="2" fill="url(#mt)"/>
+      <rect x="9" y="166" width="42" height="7" rx="2" fill="url(#mt)"/>
+      <path d="M12 173 Q12 190 30 190 Q48 190 48 173Z" fill="url(#mt)"/>
+      <rect x="27" y="190" width="6" height="10" fill="#8d93a3"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="strip band" aria-label="Alege ziua">
+  <div class="wrap">
+    <button class="arr" id="prev" aria-label="Zilele anterioare">‹</button>
+    <div class="days" id="days"></div>
+    <button class="arr" id="next" aria-label="Zilele următoare">›</button>
+  </div>
+</nav>
+
+<main class="band">
+  <div class="wrap">
+    <section>
+      <h2 id="slh">Programările zilei</h2>
+      <div class="slots" id="slots"></div>
+      <p class="note" id="samplenote"></p>
+    </section>
+    <aside>
+      <div class="panel">
+        <h2>Programul zilei</h2>
+        <div class="row">
+          <label>De la<input type="time" id="hs" step="900"></label>
+          <label>Până la<input type="time" id="he" step="900"></label>
+          <label>Slot<select id="step"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+        </div>
+        <div class="btns">
+          <button class="btn line" id="closeday">Închis în ziua asta</button>
+          <button class="btn line" id="applywd">Aplică la toate zilele de </button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Locuri libere de trimis</h2>
+        <p class="share" id="sharetxt"></p>
+        <div class="btns"><button class="btn red" id="copyfree">Copiază pentru story / WhatsApp</button></div>
+      </div>
+      <div class="panel">
+        <h2>Caută client</h2>
+        <label>Nume sau telefon<input id="q" type="search" autocomplete="off" placeholder="ex. Andrei"></label>
+        <ul class="res" id="res"></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="sheet" id="sheet">
+  <form id="f" autocomplete="off">
+    <h3 id="fh">Programare nouă</h3>
+    <div class="grid2">
+      <label class="full">Nume client<input id="f-name" required></label>
+      <label class="full">Telefon<input id="f-phone" type="tel" inputmode="tel"></label>
+      <label class="full">Serviciu<select id="f-svc"></select></label>
+      <label>Ora<select id="f-time"></select></label>
+      <label>Durata<select id="f-dur"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 oră</option><option value="75">1 h 15</option><option value="90">1 h 30</option><option value="120">2 ore</option></select></label>
+      <label>Preț (lei)<input id="f-price" type="number" min="0" step="5" inputmode="numeric"></label>
+      <label>Zi<input id="f-date" type="date"></label>
+      <label class="full">Notă<textarea id="f-note" placeholder="ex. fade 0.5, nu prea scurt sus"></textarea></label>
+    </div>
+    <p class="err" id="ferr"></p>
+    <div class="btns">
+      <button class="btn" type="submit">Salvează</button>
+      <button class="btn line" type="button" id="fcancel">Închide</button>
+      <button class="btn line" type="button" id="fcopy">Copiază confirmarea</button>
+      <a class="btn line wa" id="fwa" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn red" type="button" id="fdel">Șterge</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const K='agenda-frizerie-v1';
+const SV=[{n:'Tuns',d:30,p:50},{n:'Barbă',d:30,p:30},{n:'Tuns + barbă',d:60,p:70},{n:'Tuns copil',d:30,p:40},{n:'Pauză',d:30,p:0}];
+const ZI=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+const ZS=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'];
+const LU=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const toT=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=k=>{const d=parse(k);return ZI[d.getDay()]+', '+d.getDate()+' '+LU[d.getMonth()]};
+const today=key(new Date());
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function seed(){
+  const week={0:null,1:['09:00','19:00'],2:['09:00','19:00'],3:['09:00','19:00'],4:['09:00','19:00'],5:['09:00','19:00'],6:['09:00','15:00']};
+  let d1=today;while(!week[parse(d1).getDay()])d1=add(d1,1);
+  let d2=add(d1,1);while(!week[parse(d2).getDay()])d2=add(d2,1);
+  const b=(date,t,n,ph,si,note)=>({id:uid(),date,t,d:SV[si].d,name:n,phone:ph,svc:SV[si].n,price:SV[si].p,note:note||'',st:'',ex:true});
+  return {shop:'Frizeria',step:30,week,days:{},bk:[
+    b(d1,'09:30','Andrei Popescu','0722 555 104',2,'fade 0.5, barba scurtă'),
+    b(d1,'11:00','Mihai Ionescu','0744 555 271',0),
+    b(d1,'13:00','Pauză masă','',4),
+    b(d1,'15:30','Vlad Dumitru','0755 555 019',1),
+    b(d1,'17:00','Radu Stan','0733 555 642',0,'vine cu fiul'),
+    b(d1,'17:30','Luca Stan','',3),
+    b(d2,'10:00','Cosmin Marin','0766 555 388',2)
+  ]};
+}
+let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.bk)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const undo=[];
+const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();$('#undo').disabled=false};
+
+const hours=k=>{if(k in S.days)return S.days[k];const w=S.week[parse(k).getDay()];return w?{s:w[0],e:w[1]}:null};
+let cur=today;
+while(!hours(cur)&&cur<add(today,7))cur=add(cur,1);
+if(!hours(cur))cur=today;
+
+const dayBk=k=>S.bk.filter(b=>b.date===k).sort((a,b)=>toMin(a.t)-toMin(b.t));
+const isPause=b=>b.svc==='Pauză';
+
+function freeTimes(k){
+  const h=hours(k);if(!h)return[];
+  const list=dayBk(k),out=[],st=S.step,end=toMin(h.e);
+  const lim=k===today?nowMin():(k<today?1e9:-1);
+  for(let m=toMin(h.s);m+st<=end;m+=st){
+    if(m<lim)continue;
+    if(!list.some(b=>toMin(b.t)<m+st&&toMin(b.t)+b.d>m))out.push(toT(m));
+  }
+  return out;
+}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiat')}catch(e){toast('Nu s-a putut copia')}}
+
+function renderDays(){
+  let h='';
+  for(let i=-3;i<21;i++){
+    const k=add(today,i),d=parse(k),n=dayBk(k).filter(b=>!isPause(b)).length,o=hours(k);
+    h+=`<button class="day${k===cur?' on':''}${k===today?' today':''}${o?'':' off'}" data-k="${k}"><small>${k===today?'Azi':ZS[d.getDay()]}</small><b>${d.getDate()}</b><i>${o?(n?n+' prog.':'liber'):'închis'}</i></button>`;
+  }
+  $('#days').innerHTML=h;
+}
+
+function card(b){
+  const e=toMin(b.t)+b.d;
+  if(isPause(b))return `<button class="bk pause" data-id="${b.id}"><span class="t">${b.t}<small>${toT(e)}</small></span><span><span class="n">${esc(b.name||'Pauză')}</span></span><span></span></button>`;
+  return `<div class="bk${b.d>S.step?' tall':''}${b.st?' '+b.st:''}" data-id="${b.id}" role="button" tabindex="0">
+    <span class="t">${b.t}<small>${toT(e)}</small></span>
+    <span><span class="n">${esc(b.name)}</span><br><span class="s">${esc(b.svc)}${b.note?' · '+esc(b.note):''}</span></span>
+    <span class="p">${Number(b.price)||0} lei</span>
+    <span class="acts"><button class="chip gata${b.st==='gata'?' sel':''}" data-st="gata">Gata ✓</button><button class="chip absent${b.st==='absent'?' sel':''}" data-st="absent">Nu a venit</button>${b.ex?'<span class="tag">exemplu</span>':''}</span>
+  </div>`;
+}
+
+function renderSlots(){
+  const h=hours(cur),list=dayBk(cur),st=S.step;
+  $('#dlabel').textContent=label(cur)+(cur===today?' · azi':'');
+  $('#slh').textContent=cur===today?'Programările de azi':'Programări · '+label(cur);
+  if(!h){
+    $('#slots').innerHTML=`<div class="closed"><p>Închis în ziua asta.</p><button class="btn" id="openday">Deschide ziua</button></div>`;
+  }else{
+    let html='',m=toMin(h.s);const end=toMin(h.e),shown=new Set();
+    const lim=cur===today?nowMin():(cur<today?1e9:-1);
+    list.filter(b=>toMin(b.t)<m).forEach(b=>{html+=card(b);shown.add(b.id)});
+    while(m<end){
+      const b=list.find(x=>!shown.has(x.id)&&toMin(x.t)>=m&&toMin(x.t)<m+st);
+      if(b){shown.add(b.id);if(toMin(b.t)>m){html+=free(m,lim);}html+=card(b);m=Math.max(m+st,toMin(b.t)+b.d);continue}
+      if(list.some(x=>toMin(x.t)<m&&toMin(x.t)+x.d>m)){m+=st;continue}
+      html+=free(m,lim);m+=st;
+    }
+    list.filter(b=>!shown.has(b.id)).forEach(b=>html+=card(b));
+    $('#slots').innerHTML=html;
+  }
+  $('#samplenote').innerHTML=S.bk.some(b=>b.ex)?'Programările marcate „exemplu” sunt de probă. <button class="chip" id="clearex">Șterge exemplele</button>':'';
+}
+const free=(m,lim)=>`<button class="free${m<lim?' past':''}" data-t="${toT(m)}"><b>${toT(m)}</b><span>Liber · programează</span></button>`;
+
+function renderStats(){
+  const l=dayBk(cur).filter(b=>!isPause(b)),ok=l.filter(b=>b.st!=='absent');
+  const money=ok.reduce((s,b)=>s+(Number(b.price)||0),0);
+  const fr=freeTimes(cur).length;
+  const it=[[l.length,l.length===1?'programare':'programări'],[fr,'sloturi libere'],[money+' lei','încasări estimate','money']];
+  $('#stats').innerHTML=it.map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+}
+
+function renderSide(){
+  const h=hours(cur);
+  $('#hs').value=h?h.s:'';$('#he').value=h?h.e:'';
+  $('#hs').disabled=$('#he').disabled=!h;
+  $('#step').value=String(S.step);
+  $('#closeday').textContent=h?'Închis în ziua asta':'Deschide ziua';
+  $('#applywd').textContent='Aplică la toate zilele de '+ZI[parse(cur).getDay()].toLowerCase();
+  const ft=freeTimes(cur);
+  const when=cur===today?'azi':cur===add(today,1)?'mâine':label(cur).toLowerCase();
+  $('#sharetxt').textContent=!h?'Închis în ziua asta.':ft.length?`Locuri libere ${when} la ${S.shop}:\n${ft.join(', ')}\nScrie-mi și te programez.`:`${S.shop}: ${when} e full. Scrie-mi pentru altă zi.`;
+}
+
+function render(){$('#shop').textContent=S.shop;renderDays();renderSlots();renderStats();renderSide();save()}
+
+// form
+let editId=null;
+$('#f-svc').innerHTML=SV.map((s,i)=>`<option value="${i}">${s.n}${s.p?' · '+s.p+' lei':''}</option>`).join('');
+function timesFor(k,extra){
+  const h=hours(k)||{s:'09:00',e:'19:00'},o=[];
+  for(let m=toMin(h.s);m<toMin(h.e);m+=S.step)o.push(toT(m));
+  if(extra&&!o.includes(extra)){o.push(extra);o.sort()}
+  return o;
+}
+function fillTimes(sel){const k=$('#f-date').value||cur;$('#f-time').innerHTML=timesFor(k,sel).map(t=>`<option${t===sel?' selected':''}>${t}</option>`).join('')}
+function waLink(b){
+  const d=String(b.phone||'').replace(/\D/g,'');if(d.length<9)return null;
+  const n=d.startsWith('0')?'4'+d:d;
+  return 'https://wa.me/'+n+'?text='+encodeURIComponent(confirmTxt(b));
+}
+const confirmTxt=b=>`Salut ${b.name.split(' ')[0]}! Te aștept ${label(b.date).toLowerCase()}, la ora ${b.t}, pentru ${b.svc.toLowerCase()}. Dacă nu mai poți, dă-mi un semn. ${S.shop}`;
+function openForm(id,t){
+  editId=id;const b=id?S.bk.find(x=>x.id===id):null;
+  $('#fh').textContent=b?(isPause(b)?'Pauză':'Programare'):'Programare nouă';
+  $('#f-name').value=b?b.name:'';$('#f-phone').value=b?b.phone:'';
+  const si=b?Math.max(0,SV.findIndex(s=>s.n===b.svc)):0;
+  $('#f-svc').value=String(si);
+  $('#f-date').value=b?b.date:cur;
+  fillTimes(b?b.t:t);
+  $('#f-dur').value=String(b?b.d:SV[si].d);
+  $('#f-price').value=b?b.price:SV[si].p;
+  $('#f-note').value=b?b.note:'';
+  $('#ferr').textContent='';
+  $('#fdel').style.display=$('#fcopy').style.display=b?'':'none';
+  const w=b&&waLink(b);$('#fwa').style.display=w?'':'none';if(w)$('#fwa').href=w;
+  $('#sheet').classList.add('open');
+  setTimeout(()=>$('#f-name').focus(),30);
+}
+const closeForm=()=>$('#sheet').classList.remove('open');
+$('#f-svc').addEventListener('change',()=>{const s=SV[$('#f-svc').value];$('#f-dur').value=String(s.d);$('#f-price').value=s.p;if(s.n==='Pauză'&&!$('#f-name').value)$('#f-name').value='Pauză'});
+$('#f-date').addEventListener('change',()=>fillTimes($('#f-time').value));
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const s=SV[$('#f-svc').value];
+  const nb={id:editId||uid(),date:$('#f-date').value||cur,t:$('#f-time').value,d:Number($('#f-dur').value),name:$('#f-name').value.trim(),phone:$('#f-phone').value.trim(),svc:s.n,price:Number($('#f-price').value)||0,note:$('#f-note').value.trim(),st:''};
+  if(!nb.name){$('#ferr').textContent='Scrie numele clientului.';return}
+  const a=toMin(nb.t),z=a+nb.d;
+  const c=S.bk.find(b=>b.id!==nb.id&&b.date===nb.date&&toMin(b.t)<z&&toMin(b.t)+b.d>a);
+  if(c){$('#ferr').textContent=`Se suprapune cu ${c.name} (${c.t}–${toT(toMin(c.t)+c.d)}).`;return}
+  const h=hours(nb.date);
+  if(h&&z>toMin(h.e)){$('#ferr').textContent='Depășește ora de închidere. Mută ora sau programul zilei.';return}
+  snap();
+  const old=S.bk.findIndex(b=>b.id===nb.id);
+  if(old>=0){nb.st=S.bk[old].st;S.bk[old]=nb}else S.bk.push(nb);
+  cur=nb.date;closeForm();render();toast(old>=0?'Salvat':'Programat '+nb.name);
+});
+$('#fcancel').addEventListener('click',closeForm);
+$('#fdel').addEventListener('click',()=>{snap();S.bk=S.bk.filter(b=>b.id!==editId);closeForm();render();toast('Șters · poți anula')});
+$('#fcopy').addEventListener('click',()=>{const b=S.bk.find(x=>x.id===editId);if(b)copy(confirmTxt(b))});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeForm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
+
+// slots
+$('#slots').addEventListener('click',e=>{
+  const st=e.target.closest('[data-st]');
+  if(st){const b=S.bk.find(x=>x.id===st.closest('[data-id]').dataset.id);snap();b.st=b.st===st.dataset.st?'':st.dataset.st;render();return}
+  if(e.target.id==='openday'){snap();const w=S.week[parse(cur).getDay()]||['09:00','19:00'];S.days[cur]={s:w[0],e:w[1]};render();return}
+  const f=e.target.closest('.free');if(f){openForm(null,f.dataset.t);return}
+  const c=e.target.closest('[data-id]');if(c)openForm(c.dataset.id);
+});
+$('#slots').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.bk'))openForm(e.target.dataset.id)});
+$('#samplenote').addEventListener('click',e=>{if(e.target.id==='clearex'){snap();S.bk=S.bk.filter(b=>!b.ex);render();toast('Exemple șterse')}});
+
+// days
+$('#days').addEventListener('click',e=>{const d=e.target.closest('.day');if(d){cur=d.dataset.k;render()}});
+const sc=n=>$('#days').scrollBy({left:n*216,behavior:'smooth'});
+$('#prev').addEventListener('click',()=>sc(-1));$('#next').addEventListener('click',()=>sc(1));
+$('#days').addEventListener('keydown',e=>{if(e.key==='ArrowRight')sc(1);if(e.key==='ArrowLeft')sc(-1)});
+
+// side
+const setHours=()=>{const s=$('#hs').value,e=$('#he').value;if(!s||!e||toMin(e)<=toMin(s))return;snap();S.days[cur]={s,e};render()};
+$('#hs').addEventListener('change',setHours);$('#he').addEventListener('change',setHours);
+$('#step').addEventListener('change',()=>{snap();S.step=Number($('#step').value);render()});
+$('#closeday').addEventListener('click',()=>{snap();if(hours(cur))S.days[cur]=null;else{const w=S.week[parse(cur).getDay()]||['09:00','19:00'];S.days[cur]={s:w[0],e:w[1]}}render()});
+$('#applywd').addEventListener('click',()=>{snap();const wd=parse(cur).getDay(),h=hours(cur);S.week[wd]=h?[h.s,h.e]:null;for(const k in S.days)if(parse(k).getDay()===wd&&k>=today)delete S.days[k];render();toast('Aplicat pentru fiecare '+ZI[wd].toLowerCase())});
+$('#copyfree').addEventListener('click',()=>copy($('#sharetxt').textContent));
+$('#undo').addEventListener('click',()=>{const p=undo.pop();if(p){S=JSON.parse(p);render();toast('Anulat')}$('#undo').disabled=!undo.length});
+$('#shop').addEventListener('click',()=>{
+  const h1=$('#shop');const i=document.createElement('input');i.id='shopin';i.value=S.shop;i.style.cssText='font:inherit;background:transparent;color:#fff;border:0;border-bottom:2px solid #fff;border-radius:0;padding:0;width:100%';
+  h1.replaceWith(i);i.focus();i.select();
+  const done=()=>{const v=i.value.trim();if(v&&v!==S.shop){snap();S.shop=v}i.replaceWith(h1);render()};
+  i.addEventListener('blur',done);i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()});
+});
+$('#q').addEventListener('input',()=>{
+  const q=$('#q').value.trim().toLowerCase();
+  if(q.length<2){$('#res').innerHTML='';return}
+  const r=S.bk.filter(b=>!isPause(b)&&(b.name.toLowerCase().includes(q)||String(b.phone).replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§'))).sort((a,b)=>(b.date+b.t).localeCompare(a.date+a.t)).slice(0,12);
+  $('#res').innerHTML=r.length?r.map(b=>`<li><button data-k="${b.date}"><b>${esc(b.name)}</b> · ${esc(b.svc)}<br><small>${label(b.date)}, ${b.t}${b.phone?' · '+esc(b.phone):''}</small></button></li>`).join(''):'<li class="note">Niciun client găsit.</li>';
+});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;render();window.scrollTo({top:0,behavior:'smooth'})}});
+
+render();
+const on=document.querySelector('.day.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+setInterval(()=>{if(cur===today&&!$('#sheet').classList.contains('open'))renderSlots()},60000);
+}
+</script>
+</body>
+</html>
