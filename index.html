@@ -111,11 +111,23 @@ textarea{min-height:76px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
 .toast.on{opacity:1}
 .wa{display:inline-flex;align-items:center;text-decoration:none}
+.sync{align-self:center;font-size:13px;color:#c9d2ee;background:none;border:0;padding:0 4px;min-height:40px}
+.login{position:fixed;inset:0;z-index:20;background:var(--navy);color:#fff;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow:auto}
+.login.open{display:flex}
+.login form{width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
+.login h3{font:400 clamp(30px,8vw,42px)/1.05 "Alfa Slab One",Georgia,serif;margin:0}
+.login p{margin:0;color:#c9d2ee}
+.login label{color:#c9d2ee}
+.login input{background:#fff;color:#16171c;border:0}
+.login .btn{background:var(--red);font-size:17px}
+.login .alt{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;font-weight:600}
+.login .err{color:#ff9aab}
+.login svg{width:56px;height:auto}
 </style>
 </head>
 <body>
 <header class="band">
-  <div class="topbtns"><button class="ghost" id="undo" disabled>Anulează</button></div>
+  <div class="topbtns"><button class="sync" id="sync" type="button"></button><button class="ghost" id="undo" disabled>Anulează</button><button class="ghost" id="logout" hidden>Ieși</button></div>
   <div class="wrap">
     <div>
       <h1><button id="shop" title="Apasă ca să schimbi numele">Frizeria</button></h1>
@@ -209,6 +221,20 @@ textarea{min-height:76px;resize:vertical}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<div class="login" id="login">
+  <form id="lf" autocomplete="on">
+    <h3>Agenda frizeriei</h3>
+    <p id="lmsg">Intră în cont ca să-ți vezi programările pe orice telefon sau laptop.</p>
+    <label>Email<input id="l-email" type="email" autocomplete="email" required></label>
+    <label>Parolă<input id="l-pass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="btn" type="submit" id="lgo">Intră</button>
+    <button class="alt" type="button" id="lswitch">N-am cont, vreau să-mi fac unul</button>
+    <p class="err" id="lerr"></p>
+    <button class="alt" type="button" id="llocal">Continuă fără cont, doar pe telefonul ăsta</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -247,7 +273,27 @@ function seed(){
 let S=null;
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.bk)S=seed();
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const SB_URL='https://atxwudvcjrlfgjigppcj.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF0eHd1ZHZjanJsZmdqaWdwcGNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzM4NTMsImV4cCI6MjExMjc0OTg1M30.spsb5seAg7CtskEnbDBSsmpSjdig3rKsifqve9uSr6U';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,remoteAt=null,pushT=null,pulling=false;
+const syncMsg=t=>{$('#sync').textContent=t};
+async function push(){
+  if(!sb||!user)return;
+  syncMsg('Se salvează…');
+  const at=new Date().toISOString();
+  const {error}=await sb.from('agenda').upsert({user_id:user.id,data:S,updated_at:at});
+  if(error){syncMsg('Nesalvat online');return}
+  remoteAt=at;syncMsg('Salvat online');
+}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(user&&!pulling){clearTimeout(pushT);pushT=setTimeout(push,700)}};
+async function pull(){
+  if(!sb||!user||$('#sheet').classList.contains('open'))return;
+  const {data,error}=await sb.from('agenda').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error){syncMsg('Offline');return}
+  if(data&&data.updated_at!==remoteAt){S=data.data;remoteAt=data.updated_at;pulling=true;render();pulling=false}
+  syncMsg('Salvat online');
+}
 const undo=[];
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();$('#undo').disabled=false};
 
@@ -437,6 +483,48 @@ $('#res').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b
 render();
 const on=document.querySelector('.day.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
 setInterval(()=>{if(cur===today&&!$('#sheet').classList.contains('open'))renderSlots()},60000);
+
+// cont + sincronizare
+const LM='agenda-frizerie-local';
+let signup=false;
+const openLogin=()=>{$('#login').classList.add('open');setTimeout(()=>$('#l-email').focus(),50)};
+const setMode=v=>{signup=v;$('#lgo').textContent=v?'Fă-mi cont':'Intră';$('#lswitch').textContent=v?'Am deja cont':'N-am cont, vreau să-mi fac unul';$('#lmsg').textContent=v?'Alege un email și o parolă de minim 6 caractere. Cu ele intri de pe orice dispozitiv.':'Intră în cont ca să-ți vezi programările pe orice telefon sau laptop.';$('#lerr').textContent=''};
+async function afterLogin(u){
+  user=u;$('#logout').hidden=false;$('#login').classList.remove('open');
+  try{localStorage.removeItem(LM)}catch(e){}
+  syncMsg('Se încarcă…');
+  const {data,error}=await sb.from('agenda').select('data,updated_at').eq('user_id',u.id).maybeSingle();
+  if(error){syncMsg('Offline');return}
+  if(data){S=data.data;remoteAt=data.updated_at;pulling=true;render();pulling=false;syncMsg('Salvat online')}
+  else await push();
+}
+if(sb){
+  $('#lswitch').addEventListener('click',()=>setMode(!signup));
+  $('#llocal').addEventListener('click',()=>{try{localStorage.setItem(LM,'1')}catch(e){}$('#login').classList.remove('open');syncMsg('Intră în cont')});
+  $('#lf').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=$('#l-email').value.trim(),password=$('#l-pass').value;
+    $('#lerr').textContent='';$('#lgo').disabled=true;
+    const r=signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+    $('#lgo').disabled=false;
+    if(r.error){const m=r.error.message||'';$('#lerr').textContent=/Invalid login/i.test(m)?'Email sau parolă greșită.':/already registered/i.test(m)?'Există deja un cont cu emailul ăsta. Apasă „Am deja cont”.':/Password/i.test(m)?'Parola trebuie să aibă minim 6 caractere.':'Nu a mers: '+m;return}
+    const u=r.data.user||r.data.session?.user;
+    if(!r.data.session){$('#lerr').textContent='Contul e creat. Verifică emailul pentru confirmare, apoi intră.';setMode(false);return}
+    afterLogin(u);
+  });
+  $('#logout').addEventListener('click',async()=>{
+    await sb.auth.signOut();user=null;remoteAt=null;$('#logout').hidden=true;syncMsg('');
+    try{localStorage.removeItem(K)}catch(e){}
+    S=seed();render();setMode(false);openLogin();
+  });
+  sb.auth.getSession().then(({data})=>{
+    if(data.session)afterLogin(data.session.user);
+    else{let local=false;try{local=localStorage.getItem(LM)==='1'}catch(e){}if(local)syncMsg('Intră în cont');else openLogin()}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+  setInterval(()=>{if(document.visibilityState==='visible')pull()},30000);
+  $('#sync').addEventListener('click',()=>{if(!user){setMode(false);openLogin()}});
+}else syncMsg('Doar pe acest telefon');
 }
 </script>
 </body>
